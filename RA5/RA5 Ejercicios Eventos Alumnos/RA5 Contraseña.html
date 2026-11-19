@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validación de Contraseña</title>
+    <style>
+        .error {
+            color: red;
+        }
+        .success {
+            color: green;
+        }
+        .indicador {
+            display:inline-block;
+            width: 100px;
+            height: 30px;
+            margin-top: 15px;
+            border: 2px solid #ccc;
+            background-color: #f0f0f0;
+            text-align: center;
+        }
+        .valid {
+            background-color: rgb(195, 214, 195);
+        }
+        .invalid {
+            background-color: rgb(242, 183, 183);
+        }
+    </style>
+</head>
+<body>
+    <h2>Crear Contraseña</h2>
+    <input type="password" id="password" placeholder="Introduce tu contraseña" ; onkeyup=" Comprueba()">
+    <button id="button" onclick="enviar()">Enviar</button>
+    <p id="message">La contraseña debe tener al menos 8 caracteres, incluyendo dígitos, letras minúsculas, mayúsculas y caracteres especiales.</p>
+
+    <div>
+        <span id="digit" class="indicador">Dígito  </span>
+        <span id="lower" class="indicador">Minúscula  </span>
+        <span id="upper" class="indicador">Mayúscula </span>
+        <span id="special" class="indicador">Especial </span>
+    </div>
+
+    <script>
+
+    
+    function Comprueba(){
+        const campo = document.getElementById("password");
+        const digit = document.getElementById("digit");
+        const lower = document.getElementById("lower");
+        const upper = document.getElementById("upper");
+        const mensaje = document.getElementById("message");
+        const special = document.getElementById("special");
+        let valor = campo.value.trim();
+
+        let reDigit = /\d/;
+        let reUpper = /[A-Z]/;
+        let reLower = /[a-z]/;
+        let reSpecial =/[@_%&$€/?¿]/;
+        
+        if (reDigit.test(valor)){
+            digit.style.backgroundColor = "green";
+        }
+        else {
+            digit.style.backgroundColor = "red";
+        }
+        if (reUpper.test(valor)){
+            upper.style.backgroundColor = "green";
+        }
+        else {
+            upper.style.backgroundColor = "red";
+        }
+        if (reLower.test(valor)){
+            lower.style.backgroundColor = "green";
+        }
+        else {
+            lower.style.backgroundColor = "red";
+        }
+        if (reSpecial.test(valor)){
+            special.style.backgroundColor = "green";
+        }
+        else {
+            special.style.backgroundColor = "red";
+        }
+        if ( reDigit.test(valor) && reUpper.test(valor) && reLower.test(valor) && reSpecial.test(valor)){
+            mensaje.innerHTML = `<p id="message" class = "success">La contraseña es correcta.</p>`;
+            return true;
+        }
+        else {
+            
+            return false;
+        }
+        /* if (reDigit.test(valor)){
+            digit.classList.add("valid");
+            digit.classList.remove("invalid");
+        }
+*/
+
+    }
+    function enviar(){
+        if (Comprueba()){
+            alert("Enviado correctamente");
+
+        }
+        else{
+            alert("No cumple con los criterios");
+        }
+
+    }
+    </script>
+</body>
+</html>

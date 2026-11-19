@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+ <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>CONTROL FORMULARIOS</title>
+        <link rel="stylesheet" href="main.css">
+        <script src="snoopy.js"></script>
+   
+
+</head>
+<body>
+<a href="https://www.yobingo.es/" onclick=" return advertencia()">Juguemos al Bingo</a>
+<img src="garfield.jpg"  id= "imagen" width="300" height="300"> <input type="button" id="boton" value="PULSAME">
+<script>
+var x = document.getElementById("imagen");
+var button = document.getElementById("boton");
+
+x.addEventListener("mouseout", gris);
+x.addEventListener("mouseover", colors);
+button.addEventListener("click",desaparecer);
+
+button.addEventListener("mouseout", naranja);
+button.addEventListener("mouseover", botongris);
+
+function gris(){
+        x.style.filter = "grayscale(100%)"
+        //x.src = "garfield2.jpg"
+}
+function colors(){
+        x.style.filter = "grayscale(0%)"
+}
+function naranja(){
+        button.style.backgroundColor="orange"
+}
+function botongris(){
+        button.style.backgroundColor="gray"
+}
+function desaparecer(){
+        button.style.display = "none";
+}
+
+
+function advertencia(){
+ var a=confirm('Eres consciente de que la pagina a la que vas a ingresar puede generar ludopatia'); 
+if (a) {
+        window.location.href = "https://www.yobingo.es/";
+        return true;
+}
+else
+{
+        alert("muy bien");
+        return false;
+
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <style>
+        span {
+            display:none;
+        }
+		legend {color: #CC0033;
+                font-weight: 600;
+		}
+        
+        #precio {color: #222;
+                font-weight: 600;
+                line-height: 1.3;
+                }
+    </style>
+<script>
+	function validar() {
+        let nom = document.getElementById("nom");
+        let ape = document.getElementById("ape");
+        let fecnac = document.getElementById("fecnac");
+        let carnet = document.getElementById("carnet");
+        let desde = document.getElementById("desde");
+        let divOK = document.getElementById("todoOK");
+		divOK.innerHTML = "";
+		let campos = [nom, ape, fecnac, carnet, desde];
+        let hayVacios = false;
+
+        for (let i = 0; i < campos.length; i++) {
+            if (campos[i].value.trim() === "") {
+                campos[i].style.backgroundColor = "orange";
+                hayVacios = true;
+            }
+        }
+
+        if (hayVacios) {
+            alert("Hay campos obligatorios sin rellenar");
+            return;
+        }
+
+        if (!validarNomApel(nom)) return;
+        if (!validarNomApel(ape)) return;
+        if (!validarFecha(fecnac) || !calcularEdad(fecnac)) return;
+        if (!validarDNI(carnet)) return;
+        if (!validarFecha(desde)) return;
+
+        calcularRenovar(desde);
+        divOK.innerHTML = "<p>TODO CORRECTO</p>";
+	}
+	function cambiarColor (e){ 
+		e.style.backgroundColor = "beige";
+	}
+	function validarNomApel (e){ 
+		let re = /^[A-Za-z]{2}[A-Za-z|\s]*$/;
+		if (!re.test(e.value)){
+			alert("Comprueba el campo");
+			e.focus();
+			return false;
+		}
+		e.style.backgroundColor = "white";
+		return true;
+	}
+	function validarFecha (e){ 
+		let hoy = new Date();
+		let fecha =new Date(e.value);
+		if (!e.value){
+			alert("Debes introducir la fecha");
+			e.focus();
+			return false;
+		}
+		if (isNaN(fecha.getTime()) || hoy < fecha){
+			alert("La fechadebe ser anterior a hoy");
+			e.focus();
+			return false;
+		}
+		e.style.backgroundColor = "white";
+		return true;
+	}
+	function calcularEdad (e){ 
+		let hoy = new Date();
+		let fecha =new Date(e.value);
+		let edad = Math.floor((hoy - fecha) / (1000*60*60*24*365.25));
+		let campoEdad = document.getElementById("edad");
+		e.value=edad;
+		if (edad < 18 || edad > 65){
+			alert("Necesitas tener entre 18 y 65");
+			e.focus();
+			return false;
+		}
+		else{
+			
+			campoEdad.value = edad;
+			e.style.backgroundColor = "white";
+			return true;
+
+		}
+		
+	}
+	function validarDNI (e){ 
+		let re = /\d{6,8}[A-Z]/
+		if (!re.test(e.value)){
+			alert("el dni no es valido");
+			e.focus();
+			return false;
+			}
+		else{
+			e.style.backgroundColor = "white";
+			return true;
+		}
+	}
+	function calcularRenovar(e){ 
+		let fecha =new Date(e.value)
+		const reno = document.getElementById("renovar");
+		const renovar = 1000*60*60*24*365*10;
+		let feRenovar = fecha.getTime()+renovar;
+		
+		reno.value=new Date(feRenovar).toLocaleDateString();
+
+	}
+    </script>
+    </head>
+<body>
+<h1>CLUB DEL AUTOMOVIL</h1>
+<h3>ALTA NUEVO SOCIO</h3>
+<form>
+<div>
+    <fieldset>
+	<legend>DATOS SOCIO</legend>
+
+	Nombre <input type="text" id="nom"size=30
+     	onfocus="cambiarColor(this) "
+		onchange="validarNomApel(this)">
+	<br><br>Apellidos <input type="text" id="ape"size=30
+		onfocus="cambiarColor(this) "
+		onchange="validarNomApel(this)">
+	<br><br>Fecha Nacimiento  <input type="date" id=fecnac size=13  
+		onfocus="cambiarColor(this) "
+		onchange=" if (validarFecha(this)) calcularEdad(this);"
+		> Edad <input type="text" size=4 id="edad" readonly>
+		 </fieldset>
+	 <br>
+	<fieldset>
+    <legend>DATOS CARNET CONDUCIR </legend>
+    Num Carnet <input type="text" id="carnet" size="15"
+		onfocus="cambiarColor(this)"
+        onchange="validarDNI(this)">
+	Desde   <input type="date" size=13 id="desde"  
+		onfocus="cambiarColor(this)"
+        onchange="if (validarFecha(this)) calcularRenovar(this);"> 
+    Renovar   <input type="text"  size=13 id="renovar" readonly>  
+	<input  type="button" value="CONTRATAR" onclick="validar()">  <br><br> 
+ </div>
+</form> 
+<br>
+<div id="todoOK"></div>
+</body>
+</html>

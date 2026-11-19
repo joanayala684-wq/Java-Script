@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>EXAMEN EJERCICIO 2 (RA5/RA6)</title>
+    <link rel="stylesheet" href="main.css">
+    <style>
+        span {
+            display: none;
+        }
+
+        #precio {
+            color: #222;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .verde {
+            color: rgb(81, 132, 69);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>CLUB JUVENIL PLAZA</h1>
+    <img src="SALESIANAS.jpg" width="30%" height="30%">
+    <h2>Formulario de inscripción para Actividades Extraescolares</h2>
+
+    Nombre y Apellidos <input type="text" id="nom" size="20"> <br><br>
+
+    Edad al finalizar el año <input type="text" id="edad" size="10" readonly><br> <br>
+
+    DNI <input type="text" id="dni" size="12"> DNI Tutor <input type="text" id="dniT" size="12">
+    Teléfono <input type="text" id="telefono" size="12" placeholder="999 99 99 99">
+    <br><br>
+    <div>
+        <input type="checkbox" id="falNum"> Familia numerosa <br>
+        <input type="radio" name="alum" value="no"> NO Soy alumno del cole
+        <input type="radio" name="alum" value="yes"> Soy alumno del cole con código
+        <input type="text" id="cod"> <br><br>
+        Seleccione una de las actividades:
+        <select id="sel">
+            <option value="Yoga 20€">Yoga 20€</option>
+            <option value="Teatro 30€">Teatro 30€</option>
+            <option value="Futbol 20€">Futbol 20€</option>
+            <option value="Baloncesto 20€">Baloncesto 20€</option>
+            <option value="Ajedrez 10€">Ajedrez 10€</option>
+            <option value="Pintura 25€">Pintura 25€</option>
+        </select>
+        <input type="button" id="b1" value="Añadir Actividad" onclick="anadirActividad()">
+        <input type="button" id="b2" value="CALCULAR PRECIO" onclick="validarYCalcular()"> <br>
+        <hr>
+        <div id="info"></div>
+    </div>
+
+    <script>
+            alert(document.cookie)
+
+        let total = 0;
+        let actividadesAnadidas = 0; 
+
+        const divInfo = document.getElementById("info");
+        const inputdni = document.getElementById("dni");
+        const inputdniT = document.getElementById("dniT");
+        const inputnombre = document.getElementById("nom");
+        const inputtelefono = document.getElementById("telefono");
+        const inputcodigo = document.getElementById("cod");
+
+        window.onload = function () {
+            let age = getCookie("ckEdad");
+            if (age != null) {
+                document.getElementById("edad").value = age;
+            }
+        };
+
+        // g) Eventos ratón en Nombre y Teléfono
+        inputnombre.addEventListener("mouseover", function () { agrandar(this); });
+        inputnombre.addEventListener("mouseout", function () { anular(this); });
+        inputtelefono.addEventListener("mouseover", function () { agrandar(this); });
+        inputtelefono.addEventListener("mouseout", function () { anular(this); });
+
+        function getCookie(c_name) {
+            let miCookie = document.cookie;
+            let busca = c_name + "=";
+            let esta = miCookie.indexOf(busca);
+            if (esta != -1) {
+                let ini = miCookie.indexOf("=", esta) + 1;
+                let fin = miCookie.indexOf(";", esta);
+                if (fin != -1)
+                    return miCookie.substr(ini, fin - ini);
+                else
+                    return miCookie.substr(ini);
+            }
+            return null;
+        }
+
+        // Botón b1: Añadir Actividad
+        function anadirActividad() {
+    const seleccion = document.getElementById("sel");
+    let texto = seleccion.value; // Ahora sí funciona directo con .value
+
+    divInfo.innerHTML += `<p>${texto}</p>`;
+
+    let ultimos = texto.substr(-3);
+    let precio = Number(ultimos.replace("€", ""));
+    total += precio;
+    actividadesAnadidas++;
+}
+
+        // c) Validación DNI o NIE
+        function validar_Dni(valorDni, campoInput) {
+            let re = /^(\d{8}|[XY]\d{7})[A-Z]$/;
+            if (!re.test(valorDni)) {
+                alert("Debe introducir un DNI o NIE válido");
+                campoInput.focus();
+                return false;
+            }
+            return true;
+        }
+
+        // Botón b2: Validar y Calcular Precio
+        function validarYCalcular() {
+            const nombre = inputnombre.value.trim();
+            const dni = inputdni.value.trim();
+            const dniT = inputdniT.value.trim();
+            const telefono = inputtelefono.value.trim();
+            const codigo = inputcodigo.value.trim();
+            const elementos = document.getElementsByName("alum");
+            const age = Number(document.getElementById("edad").value);
+
+            // a) Nombre y apellidos relleno y no solo blancos
+            if (nombre === "") {
+                alert("Debe ingresar un nombre y apellidos válido");
+                inputnombre.focus();
+                return;
+            }
+
+            // b) DNI obligatorio si >= 12 años; DNI Tutor obligatorio si < 18 años
+            if (age >= 12 && dni === "") {
+                alert("El DNI es obligatorio para mayores o iguales de 12 años");
+                inputdni.focus();
+                return;
+            }
+            if (age < 18 && dniT === "") {
+                alert("El DNI del tutor es obligatorio para menores de 18 años");
+                inputdniT.focus();
+                return;
+            }
+
+            // c) Ambos DNI se validan si están rellenos
+            if (dni !== "") {
+                if (!validar_Dni(dni, inputdni)) return;
+            }
+            if (dniT !== "") {
+                if (!validar_Dni(dniT, inputdniT)) return;
+            }
+
+            // d) Teléfono móvil obligatorio (6 o 7) con formato 999 99 99 99
+            let reTel = /^[67]\d{2}\s\d{2}\s\d{2}\s\d{2}$/;
+            if (telefono === "" || !reTel.test(telefono)) {
+                alert("Debe introducir un teléfono móvil válido con formato 999 99 99 99");
+                inputtelefono.focus();
+                return;
+            }
+
+            // e) Uno de los radios seleccionado y validar código si es del cole
+            let radioSeleccionado = null;
+            for (let i = 0; i < elementos.length; i++) {
+                if (elementos[i].checked) {
+                    radioSeleccionado = elementos[i].value;
+                    break;
+                }
+            }
+
+            if (radioSeleccionado === null) {
+                alert("Debe seleccionar si es o no alumno del cole");
+                elementos[0].focus();
+                return;
+            }
+
+            let isCole = false;
+            if (radioSeleccionado === "yes") {
+                let codi = /^\$([A-Z]{2,3}\d)+\$$/;
+                if (!codi.test(codigo)) {
+                    alert("El código de alumno introducido no es válido");
+                    inputcodigo.focus();
+                    return;
+                }
+                isCole = true;
+            }
+
+            // f) Al menos una actividad añadida
+            if (actividadesAnadidas === 0) {
+                alert("Debe añadir al menos una actividad antes de calcular el precio");
+                document.getElementById("sel").focus();
+                return;
+            }
+
+            // 2. Cálculo de precio final con descuentos
+            let precioFinal = total;
+            divInfo.innerHTML += `<p id="precio">Subtotal actividades: ${precioFinal}€</p>`;
+
+            if (isCole) {
+                precioFinal = precioFinal / 2;
+                divInfo.innerHTML += `<p class="verde">Descuento alumno del cole (50%): ${precioFinal}€</p>`;
+            }
+
+            const falNum = document.getElementById("falNum");
+            if (falNum.checked) {
+                precioFinal = precioFinal * 0.80;
+                divInfo.innerHTML += `<p class="verde">Descuento familia numerosa (-20%): ${precioFinal}€</p>`;
+            }
+
+            divInfo.innerHTML += `<p id="precio">PRECIO TOTAL A PAGAR: ${precioFinal}€</p>`;
+
+            // Deshabilitar ambos botones al terminar
+            document.getElementById("b1").disabled = true;
+            document.getElementById("b2").disabled = true;
+        }
+
+        // g) Funciones visuales para los inputs
+        function agrandar(element) {
+            element.style.backgroundColor = "green";
+            element.style.fontSize = "20px";
+        }
+
+        function anular(element) {
+            element.style.backgroundColor = "white";
+            element.style.fontSize = "14px";
+        }
+    </script>
+</body>
+
+</html>

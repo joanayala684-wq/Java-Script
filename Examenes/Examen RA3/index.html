@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de sesión</title>
+    <link rel="stylesheet" href="main.css">
+<script>
+</script>    
+</head>
+
+
+<body>
+
+    <h1>Inicio de sesión</h1>
+
+    <form>
+        <label for="usuario">Usuario:</label>
+        <input type="text" id="usuario" name="usuario">
+        <br><br>
+
+        <label for="contrasena">Contraseña:</label>
+        <input type="password" id="contrasena" name="contrasena">
+        <br><br>
+
+        <button type="button" onclick="validar()">
+            Validar usuario y contraseña
+        </button>
+
+        <button type="button" onclick="saltarValidacion()">
+            Saltar validación
+        </button>
+    </form>
+<script>
+    function setCookie(c_name, c_value, caducidad) {
+    if (caducidad != null) {
+        let d = new Date();
+        d.setTime(d.getTime() + (caducidad));
+        let expires = "expires=" + d.toGMTString();
+        document.cookie = c_name + "=" + c_value + ";" + expires;
+    }
+    else {
+        document.cookie = c_name + "=" + c_value;
+    }
+}
+    function validar(){
+    let error = 0;
+    const inputUsuario = document.getElementById("usuario");
+        const inputContrasena = document.getElementById("contrasena");
+
+        const usuario = inputUsuario.value.trim();
+        const contraseña = inputContrasena.value.trim();
+    if (usuario === "" || usuario.length < 6){
+        alert("el usuario debe tener almenos 6 caracteres ");
+        inputUsuario.focus();
+        error++;
+        return;
+    }
+    if (contraseña === "" ){
+        alert("la contraseña debe estar rellena ");
+        inputContraseña.focus();
+        error++;
+        return;
+    }
+    let password = contraseña.substring(0, 3) + "123";
+    if (contraseña != password ){
+        alert("la contraseña no es valida ");
+        inputContraseña.focus();
+        error++;
+        return;
+    }
+    if (error === 0){
+        alert("acesso permitido");
+        let caducidad = 60000 * 20;
+        setCookie("login", "si", caducidad) ;
+        window.location.href = "reserva.html";      }
+    
+}
+
+    function saltarValidacion(){
+        alert("Acceso sin credenciales");
+        setCookie("login", "no") ;
+        window.location.href = "reserva.html";    }
+</script>
+</body>
+</html>

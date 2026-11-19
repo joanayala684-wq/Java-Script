@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>PATRULLA BEAGLE - CAMPAMENTO BASE</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+            background-color: #fef08a;
+            color: #18181b;
+            padding: 20px;
+            margin: 0;
+        }
+        .contenedor {
+            max-width: 850px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border: 4px solid #18181b;
+            border-radius: 16px;
+            padding: 25px 35px;
+            box-shadow: 10px 10px 0px #18181b;
+        }
+        .cabecera {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #dc2626;
+            color: #ffffff;
+            margin: -25px -35px 25px -35px;
+            padding: 18px 35px;
+            border-radius: 11px 11px 0 0;
+            border-bottom: 4px solid #18181b;
+        }
+        .cabecera h1 { margin: 0; font-size: 23px; }
+        .info-barra { font-size: 14px; text-align: right; background: #18181b; padding: 8px 14px; border-radius: 8px; }
+        fieldset {
+            border: 3px solid #18181b;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            background-color: #fafafa;
+        }
+        legend {
+            background-color: #facc15;
+            border: 2px solid #18181b;
+            border-radius: 6px;
+            font-weight: bold;
+            padding: 3px 12px;
+        }
+        .fila { display: flex; gap: 15px; margin-bottom: 12px; flex-wrap: wrap; }
+        .col { flex: 1; min-width: 200px; }
+        label { display: block; font-size: 13px; margin-bottom: 4px; font-weight: bold; }
+        input[type="text"], input[type="password"], input[type="date"], select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 2px solid #18181b;
+            box-sizing: border-box;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        input[readonly] { background-color: #e4e4e7; font-weight: bold; }
+        #maquinaEscribir {
+            min-height: 32px;
+            width: 240px;
+            border: 3px dashed #18181b;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 6px;
+            color: #dc2626;
+            background-color: #fffbeb;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+        }
+        .req {
+            padding: 4px 10px;
+            border-radius: 6px;
+            background-color: #e4e4e7;
+            border: 2px solid #18181b;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 5px;
+            display: inline-block;
+        }
+        .ok { background-color: #86efac; color: #14532d; }
+        .mal { background-color: #fca5a5; color: #7f1d1d; }
+        .botones { display: flex; gap: 12px; margin-top: 15px; }
+        input[type="button"] {
+            padding: 10px 18px;
+            border: 3px solid #18181b;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            box-shadow: 3px 3px 0px #18181b;
+            font-family: inherit;
+        }
+        #btnAdd { background-color: #38bdf8; color: #18181b; }
+        #btnAdd:hover { background-color: #0284c7; color: white; }
+        #btnForjar { background-color: #facc15; color: #18181b; }
+        #btnForjar:hover { background-color: #eab308; }
+        #btnAbortar { background-color: #e4e4e7; color: #18181b; margin-left: auto; }
+        input[type="button"]:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+        #mochila {
+            background-color: #fffbeb;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #18181b;
+            margin-top: 15px;
+        }
+        .verde { color: #15803d; font-weight: bold; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <div class="cabecera">
+            <h1>🏕️ CAMPAMENTO PATRULLA BEAGLE</h1>
+            <div class="info-barra">
+                <div>Fecha del Campamento: <strong id="fechaHoy"></strong></div>
+                <div>Hora de la cena en: <strong id="crono">180</strong> seg.</div>
+            </div>
+        </div>
+
+        <fieldset>
+            <legend>1. Máquina de Escribir de Snoopy (Teclado fuera de campos)</legend>
+            <p style="font-size: 13px; margin-top: 0;">Teclea 4 caracteres alfanuméricos ("Era una noche oscura y tormentosa..." — Backspace borra, Enter fija):</p>
+            <div id="maquinaEscribir"></div>
+        </fieldset>
+
+        <fieldset>
+            <legend>2. Ficha del Explorador</legend>
+            <div class="fila">
+                <div class="col" style="flex: 2;">
+                    <label for="nom">Nombre del Explorador:</label>
+                    <input type="text" id="nom" placeholder="Ej: Charlie Brown" onfocus="enfocar(this)" onchange="salir(this)">
+                </div>
+                <div class="col" style="flex: 0.6;">
+                    <label for="edad">Edad:</label>
+                    <input type="text" id="edad" readonly>
+                </div>
+            </div>
+
+            <div class="fila">
+                <div class="col">
+                    <label for="placa">Placa Beagle:</label>
+                    <input type="text" id="placa" placeholder="#1950-SN" onfocus="enfocar(this)" onchange="salir(this)">
+                </div>
+                <div class="col">
+                    <label for="tutor">Firma Woodstock (si < 16 años):</label>
+                    <input type="text" id="tutor" placeholder="W-007" onfocus="enfocar(this)" onchange="salir(this)">
+                </div>
+                <div class="col">
+                    <label for="tel">Teléfono de Contacto:</label>
+                    <input type="text" id="tel" placeholder="612-345-678" onfocus="enfocar(this)" onchange="salir(this)">
+                </div>
+            </div>
+
+            <div class="fila">
+                <div class="col">
+                    <label for="fechaAcampada">Fecha de Acampada:</label>
+                    <input type="date" id="fechaAcampada">
+                </div>
+                <div class="col">
+                    <label for="renovacion">Renovación Insignia (+5 años):</label>
+                    <input type="text" id="renovacion" readonly>
+                </div>
+            </div>
+
+            <div class="fila">
+                <div class="col">
+                    <label for="clave">Contraseña Secreta de la Caseta:</label>
+                    <input type="password" id="clave">
+                    <div style="margin-top: 8px;">
+                        <span id="reqLen" class="req">8+ caracteres</span>
+                        <span id="reqMay" class="req">Mayúscula</span>
+                        <span id="reqNum" class="req">Número</span>
+                        <span id="reqEsp" class="req">Especial (@#$%&*)</span>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>3. Rango y Provisiones de Campaña</legend>
+            <div class="fila" style="align-items: center;">
+                <div class="col">
+                    <label>Rango en la Patrulla:</label>
+                    <input type="radio" name="rango" value="novato"> Novato
+                    <input type="radio" name="rango" value="jefe" style="margin-left: 15px;"> Jefe de Patrulla (50% dto.)
+                </div>
+                <div class="col">
+                    <label for="codJefe">Código de Jefe de Patrulla:</label>
+                    <input type="text" id="codJefe" placeholder="$SNO2PY3$" onfocus="enfocar(this)" onchange="salir(this)">
+                </div>
+            </div>
+
+            <div style="margin: 10px 0; font-size: 14px;">
+                <label style="display: inline-block; margin-right: 20px; font-weight: normal;">
+                    <input type="checkbox" id="chkPandilla"> Miembro Pandilla Peanuts (20% dto. adicional)
+                </label>
+                <label style="display: inline-block; font-weight: normal;">
+                    <input type="checkbox" id="chkCometa"> Seguro contra el Árbol Come-Cometas (+50 huesos)
+                </label>
+            </div>
+
+            <div class="fila" style="align-items: flex-end; margin-top: 15px;">
+                <div class="col" style="flex: 2;">
+                    <label for="equipo">Seleccionar Provisión:</label>
+                    <select id="equipo">
+                        <option value="Gafas de Aviador Clásicas - 120">Gafas de Aviador Clásicas - 120 huesos</option>
+                        <option value="Bufanda Roja de Vuelo - 80">Bufanda Roja de Vuelo - 80 huesos</option>
+                        <option value="Cuenco de Galletas (x3) - 40">Cuenco de Galletas (x3) - 40 huesos</option>
+                        <option value="Máquina de Escribir Portátil - 150">Máquina de Escribir Portátil - 150 huesos</option>
+                        <option value="Manta Azul de Linus - 90">Manta Azul de Linus - 90 huesos</option>
+                    </select>
+                </div>
+                <div>
+                    <input type="button" id="btnAdd" value="+ Añadir Provisión" onclick="addProvision()">
+                </div>
+            </div>
+
+            <div class="botones">
+                <input type="button" id="btnForjar" value="🐾 EXPEDIR INSIGNIA" onclick="Validaciones()">
+                <input type="button" id="btnAbortar" value="ABANDONAR CAMPAMENTO" onclick="return ConfirmarAbandonar()">
+            </div>
+
+            <div id="mochila"><strong>Mochila de explorador vacía...</strong></div>
+        </fieldset>
+    </div>
+
+    <script src="snoopy.js"></script>
+</body>
+</html>

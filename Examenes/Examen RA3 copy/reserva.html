@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>CONTROL FORMULARIOS</title>
+    <link rel="stylesheet" href="main.css">
+    <script>
+    </script>
+</head>
+
+<body onload="iniciar()">
+    <div id="idlogin" style="text-align: right;">
+
+    </div>
+    <h1>CASA RURAL LA PREFERIDA </h1>
+    <img src="foto1.png" id="idimg" width="200" height="200">
+    <h3>Solicite información para su reserva a día <span id="fhoy"> </span> </h3>
+
+
+    <div>
+        Puede reservar nuestra encantadora casa rural en las siguientes modalidades:
+        <br>
+        <ul>
+            <li> Opción A: Entrada viernes y salida el domingo (2 noches) <span>400€</span></li>
+            <li> Opción B: Entrada de lunes a jueves y salida el domingo <span>600€</span></li>
+            <li> Opción C: Entrada de lunes a jueves y salida de martes a viernes <span>50€ la noche</span></li>
+        </ul>
+    </div>
+    <form>
+        Día Entrada&nbsp <input type="date" id="fent" size="8">
+        Día Salida&nbsp&nbsp <input type="date" id="fsal" size="8">
+        Días:&nbsp&nbsp <input type="text" id="dias" size="2" readonly><br> <br>
+    </form>
+    <div id="mensaje">*** DISPONIBILIDAD ***</div>
+    <input type="button" value="COMPROBAR DISPONIBILIDAD" onclick="validar()"> <br><br>
+    <div id="masinfo" style="display:none">
+        <input type="button" value="Más información" onclick="pedir()">
+        Déjenos su correo <input type="text" id="correo" size="20">
+    </div>
+    <br>
+    <button onclick="alert(document.cookie)">ver cookies</button>
+    <script>
+        const div = document.getElementById("idlogin");
+        function getCookie(c_name) {
+            let miCookie = document.cookie;
+            let busca = c_name + "=";
+            let esta = miCookie.indexOf(busca);
+            if (esta != -1) {
+                ini = miCookie.indexOf("=", esta) + 1;
+                fin = miCookie.indexOf(";", esta);
+                if (fin != -1)
+                    valor = miCookie.substr(ini, fin - ini);
+                else
+                    valor = miCookie.substr(ini);
+                return valor;
+            }
+            else
+                return null;
+        }
+        function setCookie(c_name, c_value, caducidad) {
+            if (caducidad != null) {
+                let d = new Date();
+                d.setTime(d.getTime() + (caducidad));
+                let expires = "expires=" + d.toGMTString();
+                document.cookie = c_name + "=" + c_value + ";" + expires;
+            }
+            else {
+                document.cookie = c_name + "=" + c_value;
+            }
+        }
+        function delCookie(c_name) {
+            document.cookie =
+                c_name + "=; max-age=0; path=/";
+            div.innerHTML = `  <p>Pulsa aqui para volver a login</p> 
+                    <input type="button" value="login" onclick="redireccion()">`
+
+        }
+        function redireccion() {
+            window.location.href = "index.html";
+
+        }
+        function iniciar() {
+            mostrarEstadoLogin();
+            carrusel();
+            mostrarFecha();
+        }
+        function mostrarEstadoLogin() {
+            let valor = getCookie("login");
+            if (valor === "si") {
+                div.innerHTML = `<p>Bienvenido a su sesión</p> 
+                    <input type="button" value="Logout" onclick="delCookie('login')">`
+            }
+        }
+        function carrusel() {
+            const img = document.getElementById("idimg");
+            let contador = 1;
+            const max = 5;
+            let intervalo = setInterval(function () {
+                contador++;
+                if (contador > max) {
+                    contador = 1;
+
+                }
+                img.src = "foto" + contador + ".png";
+            }, 3000);
+        }
+        function mostrarFecha() {
+            const fhoy = document.getElementById("fhoy");
+            let hoy = new Date();
+            let lista = hoy.toLocaleDateString("es-ES").split("/");
+            let dia = lista[0];
+            let mes = lista[1];
+            let year = (lista[2]).substr(2, 4);
+            fhoy.innerHTML = `<b>${dia}//${mes}//${year}</b>`;
+
+        }
+        function validar() {
+            const fEntrada = document.getElementById("fent").value;
+            const fSalida = document.getElementById("fsal").value;
+            const nDias = document.getElementById("dias");
+            const mensaje = document.getElementById("mensaje");
+            const info = document.getElementById("masinfo");
+
+
+            let hoy = new Date();
+
+            if (fEntrada == "" || fEntrada == null) {
+                alert("debe rellenar la fecha de entrada");
+                return;
+            }
+            if (fSalida == "" || fSalida == null) {
+                alert("debe rellenar la fecha de entrada");
+                return;
+            }
+
+            let fentrada = new Date(fEntrada);
+            let fsalida = new Date(fSalida);
+            if (fSalida <= hoy || fSalida <= fEntrada) {
+                alert("la fecha de salida no es valida ");
+                return;
+            }
+            let dias = (fsalida.getTime() - fentrada.getTime()) / (24 * 60 * 60 * 1000);
+            nDias.value = Math.floor(dias);
+
+            let semana = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+            let entrada = semana[fentrada.getDay()];
+            let salida = semana[fsalida.getDay()];
+
+            let esEntreSemanaEntrada = (entrada === "lunes" || entrada === "martes" || entrada === "miércoles" || entrada === "jueves");
+            let esEntreSemanaSalida = (salida === "martes" || salida === "miércoles" || salida === "jueves" || salida === "viernes");
+
+            if (entrada === "viernes" && salida === "domingo") {
+                mensaje.innerHTML = `<p>La opción A está disponible y el precio son 400€</p>`;
+            }
+            else if (esEntreSemanaEntrada && salida === "domingo") {
+                mensaje.innerHTML = `<p>La opción B está disponible y el precio son 600€</p>`;
+            }
+            else if (esEntreSemanaEntrada && esEntreSemanaSalida) {
+                let precio = Math.floor(dias) * 50;
+                mensaje.innerHTML = `<p>La opción C está disponible y el precio son ${precio}€</p>`;
+            }
+            else {
+                alert("no hay opciones disponibles");
+                return;
+            }
+            info.style.display = "block";
+        }
+
+        function pedir() {
+            const inputEntrada = document.getElementById("fent");
+            const inputSalida = document.getElementById("fsal");
+            const inputDias = document.getElementById("dias");
+            const correo = document.getElementById("correo").value;
+            const mensaje = document.getElementById("mensaje");
+
+
+            if (correo.indexOf("@") == -1) {
+                alert("introduce un correo valido");
+                return;
+            }
+
+            let a = confirm('¿Quieres que contactemos contigo?');
+            if (a) {
+                let mia = window.open('', 'ventanaAburrimiento', 'width=500,height=200,top=0,left=0');
+                mia.document.write(`<p>En breve nos comunicaremos con usted</p>`);
+
+                setTimeout(function () { 
+                    mia.close();
+                }, 5000);
+            }
+            else {
+                alert("procederemos a cancelar la reserva");
+                inputEntrada.value = "";
+                inputSalida.value = "";
+                inputDias.value = "";
+                mensaje.innerHTML=`<input type="button" value="Más información" onclick="pedir()">
+        Déjenos su correo <input type="text" id="correo" size="20">`;
+            }
+        }
+ 
+
+    </script>
+</body>
+
+</html>

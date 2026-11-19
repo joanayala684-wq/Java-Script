@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <title>CAMBIAR TEXTO</title>
+      <link rel="stylesheet" href="main.css">
+
+
+
+</head>
+
+<body>
+      <div id="controles">Tamaño del texto
+            <select id="tamanyo" onchange="tamanyo()">
+                  <option value="8">8</option>
+                  <option value="10">10</option>
+                  <option value="12">12</option>
+                  <option value="14">14</option>
+                  <option value="16">16</option>
+                  <option value="20">20</option>
+            </select>
+
+            Tipo de texto
+            <select id="tipo" onchange="tipo()">
+                  <option value="arial">arial</option>
+                  <option value="verdana">verdana</option>
+                  <option value="geneva">geneva</option>
+                  <option value="georgia">georgia</option>
+            </select>
+
+            Color del texto
+            <select id="color" onchange="color()">
+                  <option value="#000000">negro</option>
+                  <option value="#CCCCCC">gris</option>
+                  <option value="#6699FF">azul</option>
+            </select>
+      </div>
+      <br>
+      <div id="controles2" onchange="formato()">
+            Negrita&nbsp;
+            <input type="checkbox" id="negrita" />&nbsp;&nbsp;&nbsp;&nbsp;
+            Cursiva&nbsp;
+            <input type="checkbox" id="cursiva" />&nbsp;&nbsp;&nbsp;&nbsp;Subrayado&nbsp;
+            <input type="checkbox" id="subrayado" />
+            &nbsp;&nbsp;&nbsp;&nbsp;Alineación&nbsp;
+            <input name="a" type="radio" value="left" />&nbsp;Izq&nbsp;
+            <input name="a" type="radio" value="right" />&nbsp;Der&nbsp;
+            <input name="a" type="radio" value="center" />&nbsp;Cen&nbsp;
+            <input name="a" type="radio" value="justify" />
+            &nbsp;Jus&nbsp;
+      </div>
+      <div id="texto">
+
+            <br>JavaScript es un lenguaje de programación interpretado que se utiliza
+            <br>fundamentalmente para dotar de comportamiento dinámico a las páginas web.
+            <br>Fue diseñado para que su código se incrustase en documentos HTML y fuera
+            <br>interpretado por el navegador web.
+            <br>
+            <br>Mediante JavaScript nos encargaremos de realizar acciones en el cliente,
+            <br>como pueden ser pedir datos, confirmaciones, validación de datos en
+            <br>formularios, incorporar efectos como texto que aparece y desaparece,
+            <br>animaciones, acciones que se activan al pulsar botones, manejar ventanas
+            <br>con mensajes de aviso al usuario…
+
+      </div>
+      <script>
+            const texto = document.getElementById("texto");
+            function tamanyo() {
+                  const campo = document.getElementById("tamanyo");
+                  let valor = campo.value + "px";
+                  texto.style.fontSize = valor;
+            }
+            function tipo() {
+                  const campo = document.getElementById("tipo");
+                  let valor = campo.value;
+                  texto.style.fontFamily = valor;
+            }
+            function color() {
+                  const campo = document.getElementById("color");
+                  let valor = campo.value;
+                  texto.style.color = valor;
+            }
+            function formato() {
+                  const negrita = document.getElementById("negrita");
+                  const subrayado = document.getElementById("subrayado");
+                  const cursiva = document.getElementById("cursiva");
+                  var elementos = document.getElementsByName("a");
+                  if (negrita.checked) {
+                        texto.style.fontWeight = "bold";
+                  } else {
+                        texto.style.fontWeight = "normal";
+                  }
+                  if (subrayado.checked) {
+                        texto.style.textDecoration = "underline";
+                  } else {
+                        texto.style.textDecoration = "none";
+                  }
+                  if (cursiva.checked) {
+                        texto.style.fontStyle = "italic"
+                  }
+                  else {
+                        texto.style.fontStyle = "normal"
+                  }
+                  for (i = 0; i < elementos.length; i++)
+                        if (elementos[i].checked) {
+                              texto.style.textAlign=elementos[i].value;
+                              break;
+                        }
+                  
+
+
+            }
+      </script>
+</body>
+
+</html>

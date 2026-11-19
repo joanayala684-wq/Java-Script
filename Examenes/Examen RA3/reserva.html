@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>CONTROL FORMULARIOS</title>
+    <link rel="stylesheet" href="main.css">
+    <script>
+    </script>
+</head>
+
+<body onload="iniciar()">
+    <div id="idlogin" style="text-align: right;">
+
+    </div>
+    <h1>CASA RURAL LA PREFERIDA </h1>
+    <img src="foto1.png" id="idimg" width="200" height="200">
+    <h3>Solicite información para su reserva a día <span id="fhoy"> </span> </h3>
+
+
+    <div>
+        Puede reservar nuestra encantadora casa rural en las siguientes modalidades:
+        <br>
+        <ul>
+            <li> Opción A: Entrada viernes y salida el domingo (2 noches) <span>400€</span></li>
+            <li> Opción B: Entrada de lunes a jueves y salida el domingo <span>600€</span></li>
+            <li> Opción C: Entrada de lunes a jueves y salida de martes a viernes <span>50€ la noche</span></li>
+        </ul>
+    </div>
+    <form>
+        Día Entrada&nbsp <input type="date" id="fent" size="8">
+        Día Salida&nbsp&nbsp <input type="date" id="fsal" size="8">
+        Días:&nbsp&nbsp <input type="text" id="dias" size="2" readonly><br> <br>
+    </form>
+    <div id="mensaje">*** DISPONIBILIDAD ***</div>
+    <input type="button" value="COMPROBAR DISPONIBILIDAD" onclick="validar()"> <br><br>
+    <div id="masinfo" style="display:none">
+        <input type="button" value="Más información" onclick="pedir()">
+        Déjenos su correo <input type="text" id="correo" size="20">
+    </div>
+    <br>
+    <button onclick="alert(document.cookie)">ver cookies</button>
+    <script>
+        function getCookie(c_name) {
+            let miCookie = document.cookie;
+            let busca = c_name + "=";
+            let esta = miCookie.indexOf(busca);
+            if (esta != -1) {
+                ini = miCookie.indexOf("=", esta) + 1;
+                fin = miCookie.indexOf(";", esta);
+                if (fin != -1)
+                    valor = miCookie.substr(ini, fin - ini);
+                else
+                    valor = miCookie.substr(ini);
+                return valor;
+            }
+            else
+                return null;
+        }
+        function setCookie(c_name, c_value, caducidad) {
+            if (caducidad != null) {
+                let d = new Date();
+                d.setTime(d.getTime() + (caducidad));
+                let expires = "expires=" + d.toGMTString();
+                document.cookie = c_name + "=" + c_value + ";" + expires;
+            }
+            else {
+                document.cookie = c_name + "=" + c_value;
+            }
+        }
+        function delCookie(c_name) {
+            document.cookie =
+                c_name + "=; max-age=0; path=/";
+        }
+        function iniciar(){
+            mostrarEstadoLogin();
+            carrusel();
+            mostrarFecha();
+        }
+        function mostrarEstadoLogin() {
+            const container = document.getElementById("idlogin");
+            let cookie = getCookie("login");
+            if (cookie === "si") {
+            container.innerHTML = `
+                    <p>Bienvenido a su sesión</p> 
+                    <input type="button" value="Logout" onclick="delCookie('login')">`};
+
+                if (cookie === "no") {
+                    container.innerHTML = `
+                    <input type="button" value="Conectar" onclick="window.location.href='index.html'">
+                `;
+                }
+            }
+
+        function carrusel() {
+        const imagen = document.getElementById("idimg");
+        let cont = 1; // Empezamos en la primera imagen
+        const max = 5; // Número total de imágenes
+
+        setInterval(function () {
+            cont++;
+            if (cont > max) {
+                cont = 1; // Volvemos a la primera imagen al superar el máximo
+            }
+            imagen.src = "foto" + cont + ".png"; // Se actualiza en CADA intervalo
+        }, 3000);
+    }
+        
+        function mostrarFecha() {
+            const imagen = document.getElementById("fhoy");
+            let hoy = new date();
+            let partes = hoy.split('/');
+            if (partes.lengtg() == 3) {
+                let dia = parseInt(partes[0]);
+                let mes = parseInt(partes[1]);
+                let year = partes[2] + " ";
+                year = year.substr(2, 4);
+                document.getElementById("idimg").innerHTML =
+                    `<p><b> Solicite informacion para su reserva a dia ${dia}//${mes}//${year}</b></p>`
+            }
+
+        }
+
+        function validarCampos(id, nombre) {
+            const valor = document.getElementById(id).value();
+
+            if (isNaN(fechaSeleccionada.getTime())) {
+
+                return `<li> La ${nombre} no puede estar vacio</li>`;
+            }
+            return "";
+        }
+        function validar() {
+            const Fecha_entrada = document.getElementById("fent").value.trim();
+            const Fecha_Salida = document.getElementById("fsal").value.trim();
+            const dias = ParsetInt(document.getElementById("dias").value);
+            let errores = "";
+            errores += validarCampos("fent", "Fecha_entrada");
+            errores += validarCampos("fsal", "Fecha_Salida");
+            if (isNaN(dias)) {
+                errores += `<li>Debe seleccionar ambas fechas para calcular los días.</li>`;
+            } else if (dias <= 0 || dias > 8) {
+                errores += `<li>El número de días debe ser entre 1 y 8.</li>`;
+            }
+            if (errores == "") {
+                let hoy = new date();
+                let fEntrada = new Date(Fecha_entrada);
+                if (fEntrada < hoy) {
+                    errores += `<li> La fechaentrada debe ser mayor a la de hoy </li>`
+                }
+                if (Fecha_entrada >= Fecha_Salida) {
+                    errores += `<li> La fecha salida debe ser mayor a fecha entrada </li>`
+
+                }
+            }
+
+            const contenedorErrores = document.getElementById("errores");
+
+            if (errores !== "") {
+                contenedorErrores.innerHTML = "<ul>" + errores + "</ul>";
+                return false;
+            } else {
+                contenedorErrores.innerHTML = "";
+                document.getElementById("mensaje").innerText = "*** FECHAS DISPONIBLES ***";
+                document.getElementById("masinfo").style.display = "block";
+                return true;
+            }
+
+        }
+        function pedir() {
+            const correo = document.getElementById("correo").value.trim();
+            let validar = correo.indexOf("@")
+            if (validar == -1) {
+                    alert("correo no valido");
+                }
+                else {
+                    var a = confirm('¿Confirma que quiere que le contactemos');
+                    if (a) {
+
+                        mia = window.open('', 'confirmacion', 'width=500,height=200,top=0,left=0');
+                        mia.document.write(`<p>Nos pondremos en contacto con usted en breve</p>`);
+                    }
+                    else {
+                        alert("se cancela la reserva");
+
+                    }
+                }
+            }
+        
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXAMEN EJERCICIO 1 (RA3)</title>
+<link rel="stylesheet" href="main.css">
+</head>
+<script>
+function setCookie(c_name, c_value, caducidad) {
+            if (caducidad != null) {
+                let d = new Date();
+                d.setTime(d.getTime() + (caducidad));
+                let expires = "expires=" + d.toGMTString();
+                document.cookie = c_name + "=" + c_value + ";" + expires;
+            }
+            else {
+                document.cookie = c_name + "=" + c_value;
+            }
+        }
+function cerrar(mia){
+    mia.close();
+}
+function calcular(){
+    const fechaUsuario = document.getElementById("fnac").value.trim();
+    const age = document.getElementById("edad");
+    let cadena =fechaUsuario.split("-");
+    let year = new Date().getFullYear();
+    let comprobacion = new Date(year, 11, 31);
+    let nacimiento = new Date(cadena[0], cadena[1]-1, cadena[2]);
+    let edad = (comprobacion - nacimiento) / (1000*60*60*24*365);
+    if (fechaUsuario != "0" || fechaUsuario != ""){
+            age.value = Math.floor(edad) + "años";
+    }
+    let mia = window.open('', 'ventanaAburrimiento', 'width=300,height=450,top=0,left=0');
+    if (edad < 6 || edad > 25){
+        mia.document.write(`<p>Con esta edad no puedes inscribirte a nuestras actividades</p> <button onclick="window.close()">Cerrar</button>`);
+    }
+    else{
+        mia.document.write(`<p>Vamos a pasarle el formulario de registro</p> <button onclick="window.close()">Cerrar</button>`);
+        setTimeout(function () { 
+                    setCookie("ckEdad", Math.floor(edad),3600000);
+                    window.location.href = "EJ 02.html";
+
+                }, 3000);
+    }
+
+}
+
+
+</script>
+<body>
+<label>Fecha Nacimiento :</label>
+<input type="text" id="fnac" size="10" placeholder="aaaa-dd-mm"><br><br> 
+<label>Edad al finalizar el año: </label> 
+<input type="text"   id="edad" size="10" readonly><br><br> 
+<button onclick="calcular()">Calcular edad</button>  
+</html>

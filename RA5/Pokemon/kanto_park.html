@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>CENTRO DE CONTROL - POKEPARK</title>
+    <style>
+        body {
+            font-family: 'Trebuchet MS', sans-serif;
+            background-color: #dbeafe;
+            color: #18181b;
+            padding: 20px;
+            margin: 0;
+        }
+        .contenedor {
+            max-width: 820px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border: 4px solid #18181b;
+            border-radius: 16px;
+            padding: 25px 35px;
+            box-shadow: 10px 10px 0px #18181b;
+        }
+        .cabecera {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #dc2626;
+            color: #ffffff;
+            margin: -25px -35px 25px -35px;
+            padding: 18px 35px;
+            border-radius: 11px 11px 0 0;
+            border-bottom: 4px solid #18181b;
+        }
+        .cabecera h1 { margin: 0; font-size: 21px; }
+        .reloj-box {
+            background: #18181b;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        fieldset {
+            border: 3px solid #18181b;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 18px;
+            background-color: #fafafa;
+        }
+        legend {
+            background-color: #facc15;
+            border: 2px solid #18181b;
+            border-radius: 6px;
+            font-weight: bold;
+            padding: 3px 12px;
+        }
+        .fila { display: flex; gap: 15px; margin-bottom: 12px; flex-wrap: wrap; }
+        .col { flex: 1; min-width: 190px; }
+        label { display: block; font-size: 13px; margin-bottom: 4px; font-weight: bold; }
+        input[type="text"], input[type="date"], input[type="password"], select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 2px solid #18181b;
+            box-sizing: border-box;
+            font-size: 14px;
+            background-color: #ffffff;
+        }
+        input[readonly], input:disabled { background-color: #e4e4e7; font-weight: bold; }
+        #displayCodigo {
+            background-color: #18181b;
+            color: #facc15;
+            font-family: monospace;
+            font-size: 22px;
+            letter-spacing: 6px;
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            min-height: 28px;
+            border: 3px solid #18181b;
+        }
+        .req {
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 2px solid #18181b;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 5px;
+            display: inline-block;
+        }
+        .bien { background-color: #86efac; color: #14532d; }
+        .mal { background-color: #fca5a5; color: #7f1d1d; }
+        .botones { display: flex; gap: 12px; margin-top: 10px; }
+        input[type="button"] {
+            padding: 10px 18px;
+            border: 3px solid #18181b;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            box-shadow: 3px 3px 0px #18181b;
+        }
+        #btnActivar { background-color: #facc15; }
+        #btnEmergencia { background-color: #e4e4e7; margin-left: auto; }
+        input[type="button"]:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+        #salida {
+            margin-top: 15px;
+            padding: 12px;
+            border: 2px solid #18181b;
+            border-radius: 8px;
+            background-color: #fffbeb;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <div class="cabecera">
+            <h1>⚡ TERMINAL DE SEGURIDAD — POKEPARK KANTO</h1>
+            <div class="reloj-box">Tiempo límite: <strong id="crono">45</strong>s</div>
+        </div>
+
+        <fieldset>
+            <legend>1. Secuencia de Desbloqueo (Teclado fuera de campos)</legend>
+            <p style="margin-top:0; font-size: 13px;">Teclea <strong>4 caracteres</strong> (letras o números) con el cursor fuera de los inputs. <em>Backspace</em> borra el último; <em>Enter</em> bloquea el panel.</p>
+            <div id="displayCodigo"></div>
+        </fieldset>
+
+        <fieldset>
+            <legend>2. Credenciales del Guarda Forestal</legend>
+            <div class="fila">
+                <div class="col">
+                    <label for="nomGuarda">Nombre del Guarda:</label>
+                    <input type="text" id="nomGuarda" placeholder="Ej: Brock Harrison">
+                </div>
+                <div class="col">
+                    <label for="placaGuarda">Nº Placa (PK-9999-X):</label>
+                    <input type="text" id="placaGuarda" placeholder="PK-0095-R">
+                </div>
+                <div class="col">
+                    <label for="telEmergencia">Teléfono PokéGear:</label>
+                    <input type="text" id="telEmergencia" placeholder="612 34 56 78">
+                </div>
+            </div>
+
+            <div class="fila">
+                <div class="col">
+                    <label for="fechaAlta">Fecha Alta en el Parque:</label>
+                    <input type="date" id="fechaAlta">
+                </div>
+                <div class="col">
+                    <label for="fechaCaducidad">Renovación Licencia (+5 años):</label>
+                    <input type="text" id="fechaCaducidad" readonly>
+                </div>
+                <div class="col">
+                    <label for="sector">Sector Asignado:</label>
+                    <select id="sector">
+                        <option value="">-- Selecciona sector --</option>
+                        <option value="safari">Zona Safari (Alta Seguridad)</option>
+                        <option value="centro">Centro Pokémon</option>
+                        <option value="gimnasio">Estadio Liga</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="fila">
+                <div class="col">
+                    <label for="codigoSafari">Código Acceso Safari ($XX99$):</label>
+                    <input type="text" id="codigoSafari" placeholder="$ZN25$" disabled>
+                </div>
+                <div class="col" style="flex: 2;">
+                    <label for="claveSistema">Clave del Sistema:</label>
+                    <input type="password" id="claveSistema">
+                    <div style="margin-top: 8px;">
+                        <span id="rLen" class="req mal">Mín. 8 caracteres</span>
+                        <span id="rMay" class="req mal">1 Mayúscula</span>
+                        <span id="rNum" class="req mal">1 Dígito</span>
+                        <span id="rEsp" class="req mal">1 Símbolo (@#$%)</span>
+                    </div>
+                </div>
+            </div>
+
+            <label style="font-weight: normal; cursor: pointer;">
+                <input type="checkbox" id="chkProtocolo"> Confirmo que los Snorlax de la Ruta 12 están despejados
+            </label>
+
+            <div class="botones">
+                <input type="button" id="btnActivar" value="ACTIVAR SISTEMA DEL PARQUE">
+                <input type="button" id="btnEmergencia" value="ABORTAR PROTOCOLO">
+            </div>
+
+            <div id="salida">Sistema en espera de validación...</div>
+        </fieldset>
+    </div>
+
+    <script>
+        // --- VARIABLES GLOBALES ---
+        let tiempo = 45;
+        let intervaloCrono = null;
+        let panelBloqueado = false;
+
+        // Referencias principales del DOM
+        const cronoSpan = document.getElementById("crono");
+        const displayCodigo = document.getElementById("displayCodigo");
+        const btnActivar = document.getElementById("btnActivar");
+        const btnEmergencia = document.getElementById("btnEmergencia");
+        const salida = document.getElementById("salida");
+
+        const nomGuarda = document.getElementById("nomGuarda");
+        const placaGuarda = document.getElementById("placaGuarda");
+        const telEmergencia = document.getElementById("telEmergencia");
+        const fechaAlta = document.getElementById("fechaAlta");
+        const fechaCaducidad = document.getElementById("fechaCaducidad");
+        const sector = document.getElementById("sector");
+        const codigoSafari = document.getElementById("codigoSafari");
+        const claveSistema = document.getElementById("claveSistema");
+        const chkProtocolo = document.getElementById("chkProtocolo");
+
+        // --- 1. CRONÓMETRO Y BOTÓN DE EMERGENCIA ---
+        window.onload = function () {
+            intervaloCrono = setInterval(function () {
+                tiempo--;
+                cronoSpan.textContent = tiempo;
+
+                if (tiempo <= 0) {
+                    clearInterval(intervaloCrono);
+                    btnActivar.disabled = true;
+                    salida.style.color = "red";
+                    salida.textContent = "TIEMPO AGOTADO: Terminal bloqueada.";
+                }
+            }, 1000);
+        };
+
+        btnEmergencia.addEventListener("mouseover", function () {
+            this.style.backgroundColor = "red";
+            this.style.color = "white";
+        });
+
+        btnEmergencia.addEventListener("mouseout", function () {
+            this.style.backgroundColor = "";
+            this.style.color = "";
+        });
+
+        btnEmergencia.addEventListener("click", function () {
+            if (window.confirm("¿Estás seguro de abortar el protocolo? Se perderán todos los datos.")) {
+                location.reload();
+            }
+        });
+
+        // --- 2. CAPTURA DE TECLADO EN VIVO (KEYDOWN) ---
+        document.addEventListener("keydown", function (event) {
+            if (panelBloqueado) return;
+
+            let tagActivo = document.activeElement.tagName;
+            if (tagActivo === "INPUT" || tagActivo === "SELECT") {
+                return;
+            }
+
+            if (event.key === "Enter") {
+                event.preventDefault();
+                panelBloqueado = true;
+                displayCodigo.style.backgroundColor = "#065f46";
+                return;
+            }
+
+            if (event.key === "Backspace") {
+                displayCodigo.textContent = displayCodigo.textContent.slice(0, -1);
+                return;
+            }
+
+            if (/^[a-zA-Z0-9]$/.test(event.key)) {
+                displayCodigo.textContent += event.key.toUpperCase();
+            }
+        });
+
+        // --- 3. EVENTOS DE FOCO, VALIDACIÓN INDIVIDUAL Y SEMÁFORO ---
+        const inputsEditables = [nomGuarda, placaGuarda, telEmergencia, fechaAlta, codigoSafari, claveSistema];
+
+        inputsEditables.forEach(function (inp) {
+            inp.addEventListener("focus", function () {
+                this.style.backgroundColor = "#fef9c3";
+            });
+        });
+
+        // Funciones de validación reutilizables (devuelven true/false y colorean)
+        function validarNombre(mostrarAlerta) {
+            let val = nomGuarda.value.trim();
+            let re = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ]{2}[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]*$/;
+            if (re.test(val)) {
+                nomGuarda.style.backgroundColor = "#ffffff";
+                return true;
+            } else {
+                nomGuarda.style.backgroundColor = "#fecaca";
+                if (mostrarAlerta) alert("Nombre inválido: debe empezar por al menos 2 letras y contener solo letras y espacios.");
+                return false;
+            }
+        }
+
+        function validarPlaca(mostrarAlerta) {
+            let val = placaGuarda.value.trim();
+            // PK- + 4 dígitos + - + mayúscula excepto O e I
+            let re = /^PK-\d{4}-[A-HJ-NP-Z]$/;
+            if (re.test(val)) {
+                placaGuarda.style.backgroundColor = "#ffffff";
+                return true;
+            } else {
+                placaGuarda.style.backgroundColor = "#fecaca";
+                if (mostrarAlerta) alert("Nº Placa inválido: formato PK-9999-X (sin letras O ni I al final).");
+                return false;
+            }
+        }
+
+        function validarTelefono(mostrarAlerta) {
+            let val = telEmergencia.value.trim();
+            let re = /^[67]\d{2} \d{2} \d{2} \d{2}$/;
+            if (re.test(val)) {
+                telEmergencia.style.backgroundColor = "#ffffff";
+                return true;
+            } else {
+                telEmergencia.style.backgroundColor = "#fecaca";
+                if (mostrarAlerta) alert("Teléfono inválido: debe empezar por 6 o 7 con formato 999 99 99 99.");
+                return false;
+            }
+        }
+
+        function validarFechaAlta(mostrarAlerta) {
+            if (!fechaAlta.value) {
+                fechaAlta.style.backgroundColor = "#fecaca";
+                fechaCaducidad.value = "";
+                if (mostrarAlerta) alert("Debes introducir una fecha de alta.");
+                return false;
+            }
+
+            let partes = fechaAlta.value.split("-");
+            let fAlta = new Date(partes[0], partes[1] - 1, partes[2]);
+            let hoy = new Date();
+            hoy.setHours(0, 0, 0, 0);
+
+            if (fAlta <= hoy) {
+                fechaAlta.style.backgroundColor = "#ffffff";
+                // Calcular renovación (+5 años en formato DD/MM/AAAA)
+                let dia = String(fAlta.getDate()).padStart(2, "0");
+                let mes = String(fAlta.getMonth() + 1).padStart(2, "0");
+                let anioRenovacion = fAlta.getFullYear() + 5;
+                fechaCaducidad.value = `${dia}/${mes}/${anioRenovacion}`;
+                return true;
+            } else {
+                fechaAlta.style.backgroundColor = "#fecaca";
+                fechaCaducidad.value = "";
+                if (mostrarAlerta) alert("La fecha de alta no puede ser posterior al día de hoy.");
+                return false;
+            }
+        }
+
+        function validarCodigoSafari(mostrarAlerta) {
+            if (sector.value !== "safari") {
+                codigoSafari.style.backgroundColor = "";
+                return true;
+            }
+            let val = codigoSafari.value.trim();
+            let re = /^\$[A-Z]{2}\d{2}\$$/;
+            if (re.test(val)) {
+                codigoSafari.style.backgroundColor = "#ffffff";
+                return true;
+            } else {
+                codigoSafari.style.backgroundColor = "#fecaca";
+                if (mostrarAlerta) alert("Código Safari inválido: debe tener formato $XX99$ (ej: $ZN25$).");
+                return false;
+            }
+        }
+
+        function validarClave() {
+            let val = claveSistema.value;
+            let okLen = val.length >= 8;
+            let okMay = /[A-Z]/.test(val);
+            let okNum = /\d/.test(val);
+            let okEsp = /[@#$%]/.test(val);
+
+            document.getElementById("rLen").className = okLen ? "req bien" : "req mal";
+            document.getElementById("rMay").className = okMay ? "req bien" : "req mal";
+            document.getElementById("rNum").className = okNum ? "req bien" : "req mal";
+            document.getElementById("rEsp").className = okEsp ? "req bien" : "req mal";
+
+            return okLen && okMay && okNum && okEsp;
+        }
+
+        // Eventos change e input
+        nomGuarda.addEventListener("change", function () { validarNombre(true); });
+        placaGuarda.addEventListener("change", function () { validarPlaca(true); });
+        telEmergencia.addEventListener("change", function () { validarTelefono(true); });
+        fechaAlta.addEventListener("change", function () { validarFechaAlta(true); });
+        codigoSafari.addEventListener("change", function () { validarCodigoSafari(true); });
+
+        sector.addEventListener("change", function () {
+            if (this.value === "safari") {
+                codigoSafari.disabled = false;
+                codigoSafari.style.backgroundColor = "#ffffff";
+                codigoSafari.focus();
+            } else {
+                codigoSafari.value = "";
+                codigoSafari.disabled = true;
+                codigoSafari.style.backgroundColor = "";
+            }
+        });
+
+        claveSistema.addEventListener("input", validarClave);
+        claveSistema.addEventListener("change", function () {
+            this.style.backgroundColor = validarClave() ? "#ffffff" : "#fecaca";
+        });
+
+        // --- 4. VALIDACIÓN FINAL AL PULSAR ACTIVAR SISTEMA ---
+        btnActivar.addEventListener("click", function () {
+            // Primera pasada: comprobar campos obligatorios vacíos
+            let obligatorios = [nomGuarda, placaGuarda, telEmergencia, fechaAlta, claveSistema];
+            if (sector.value === "safari") {
+                obligatorios.push(codigoSafari);
+            }
+
+            let hayVacios = false;
+            obligatorios.forEach(function (campo) {
+                if (campo.value.trim() === "") {
+                    campo.style.backgroundColor = "#fed7aa"; // Naranja claro
+                    hayVacios = true;
+                }
+            });
+
+            if (hayVacios) {
+                alert("Faltan campos obligatorios por rellenar");
+                return;
+            }
+
+            // Segunda pasada: comprobaciones secuenciales
+            if (displayCodigo.textContent.length !== 4) {
+                alert("La secuencia de desbloqueo debe tener exactamente 4 caracteres.");
+                return;
+            }
+
+            if (!validarNombre(true)) {
+                nomGuarda.focus();
+                return;
+            }
+
+            if (!validarPlaca(true)) {
+                placaGuarda.focus();
+                return;
+            }
+
+            if (!validarTelefono(true)) {
+                telEmergencia.focus();
+                return;
+            }
+
+            if (!validarFechaAlta(true)) {
+                fechaAlta.focus();
+                return;
+            }
+
+            if (sector.value === "") {
+                alert("Debes seleccionar un sector asignado.");
+                sector.focus();
+                return;
+            }
+
+            if (!validarCodigoSafari(true)) {
+                codigoSafari.focus();
+                return;
+            }
+
+            if (!validarClave()) {
+                alert("La clave del sistema no cumple todos los requisitos de seguridad.");
+                claveSistema.style.backgroundColor = "#fecaca";
+                claveSistema.focus();
+                return;
+            }
+
+            if (!chkProtocolo.checked) {
+                alert("Debes confirmar que los Snorlax de la Ruta 12 están despejados.");
+                chkProtocolo.focus();
+                return;
+            }
+
+            // Todo correcto: detener reloj, bloquear formulario y mostrar mensaje verde
+            clearInterval(intervaloCrono);
+            panelBloqueado = true;
+
+            const todosElementos = document.querySelectorAll("input, select");
+            todosElementos.forEach(function (el) {
+                el.disabled = true;
+            });
+
+            salida.style.color = "#15803d";
+            salida.textContent = `ACCESO CONCEDIDO AL GUARDA ${nomGuarda.value.trim().toUpperCase()} (${placaGuarda.value.trim()}) — PARQUE OPERATIVO.`;
+        });
+    </script>
+</body>
+</html>

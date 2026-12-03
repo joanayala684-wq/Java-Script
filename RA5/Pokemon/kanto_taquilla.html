@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>KANTO SAFARI - TAQUILLA</title>
+    <style>
+        body {
+            font-family: 'Trebuchet MS', sans-serif;
+            background-color: #dbeafe;
+            color: #18181b;
+            padding: 20px;
+            margin: 0;
+        }
+        .contenedor {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border: 4px solid #18181b;
+            border-radius: 16px;
+            padding: 25px 35px;
+            box-shadow: 10px 10px 0px #18181b;
+        }
+        .cabecera {
+            background-color: #dc2626;
+            color: #ffffff;
+            margin: -25px -35px 25px -35px;
+            padding: 18px 35px;
+            border-radius: 11px 11px 0 0;
+            border-bottom: 4px solid #18181b;
+            text-align: center;
+        }
+        .cabecera h1 { margin: 0; font-size: 24px; letter-spacing: 1px; }
+        .zona-cartel {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 140px;
+            margin-bottom: 20px;
+        }
+        #logoPoke {
+            width: 140px;
+            height: 140px;
+            border: 3px solid #18181b;
+            border-radius: 50%;
+            background: linear-gradient(to bottom, #ef4444 48%, #18181b 48%, #18181b 52%, #ffffff 52%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px #18181b;
+        }
+        #logoPoke span {
+            background: #ffffff;
+            border: 3px solid #18181b;
+            border-radius: 50%;
+            padding: 8px 10px;
+            font-size: 12px;
+        }
+        #infoHorario {
+            display: none;
+            background-color: #fef08a;
+            border: 3px solid #18181b;
+            border-radius: 10px;
+            padding: 15px 20px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 5px 5px 0px #18181b;
+        }
+        fieldset {
+            border: 3px solid #18181b;
+            border-radius: 10px;
+            padding: 15px 20px;
+            background-color: #fafafa;
+        }
+        legend {
+            background-color: #facc15;
+            border: 2px solid #18181b;
+            border-radius: 6px;
+            font-weight: bold;
+            padding: 3px 12px;
+        }
+        .fila { display: flex; gap: 15px; margin-bottom: 15px; }
+        .col { flex: 1; }
+        label { display: block; font-size: 13px; margin-bottom: 5px; font-weight: bold; }
+        input[type="date"], input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 2px solid #18181b;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #3b82f6;
+            color: white;
+            border: 3px solid #18181b;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px #18181b;
+        }
+        button:hover { background-color: #2563eb; }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <div class="cabecera">
+            <h1>🔴 KANTO SAFARI & POKEPARK</h1>
+        </div>
+
+        <div class="zona-cartel">
+            <div id="logoPoke"><span>HORARIOS</span></div>
+            <div id="infoHorario">
+                <strong>HORARIO DEL PARQUE</strong><br><br>
+                Martes a Domingo: 09:00 - 20:00<br>
+                <em>Lunes cerrado por descanso de los Snorlax.</em>
+            </div>
+        </div>
+
+        <fieldset>
+            <legend>Control de Acceso en Taquilla</legend>
+            <div class="fila">
+                <div class="col">
+                    <label for="fechaVisita">Fecha de Visita:</label>
+                    <input type="date" id="fechaVisita">
+                </div>
+                <div class="col">
+                    <label for="edadEntrenador">Edad del Entrenador:</label>
+                    <input type="number" id="edadEntrenador" min="1" max="120" placeholder="Ej: 12">
+                </div>
+            </div>
+            <button type="button" id="btnAcceder">SOLICITAR PASE DE ENTRADA</button>
+        </fieldset>
+    </div>
+
+    <script>
+        // 1. Al pasar ratón por #logoPoke -> ocultarlo y mostrar #infoHorario. Al salir de #infoHorario -> invertir.
+        // 2. Al pulsar #btnAcceder -> validar fecha posterior a hoy, que no sea lunes, y edad entre 3 y 99.
+        // 3. Abrir ventana emergente (400x250) con botón Cerrar y mensaje según si edad < 10 o >= 10.
+        // 4. A los 3 segundos -> guardar cookies ckEdadPoke y ckFechaPoke (DD/MM/AAAA) por 1 hora y saltar a kanto_pase.html.
+    </script>
+</body>
+</html>

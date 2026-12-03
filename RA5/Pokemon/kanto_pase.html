@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>KANTO SAFARI - PASE DE ENTRENADOR</title>
+    <style>
+        body {
+            font-family: 'Trebuchet MS', sans-serif;
+            background-color: #dbeafe;
+            color: #18181b;
+            padding: 20px;
+            margin: 0;
+        }
+        .contenedor {
+            max-width: 850px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border: 4px solid #18181b;
+            border-radius: 16px;
+            padding: 25px 35px;
+            box-shadow: 10px 10px 0px #18181b;
+        }
+        .cabecera {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #dc2626;
+            color: #ffffff;
+            margin: -25px -35px 25px -35px;
+            padding: 18px 35px;
+            border-radius: 11px 11px 0 0;
+            border-bottom: 4px solid #18181b;
+        }
+        .cabecera h1 { margin: 0; font-size: 22px; }
+        .info-barra {
+            font-size: 14px;
+            text-align: right;
+            background: #18181b;
+            padding: 8px 14px;
+            border-radius: 8px;
+        }
+        fieldset {
+            border: 3px solid #18181b;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            background-color: #fafafa;
+        }
+        legend {
+            background-color: #facc15;
+            border: 2px solid #18181b;
+            border-radius: 6px;
+            font-weight: bold;
+            padding: 3px 12px;
+        }
+        .fila { display: flex; gap: 15px; margin-bottom: 12px; flex-wrap: wrap; }
+        .col { flex: 1; min-width: 200px; }
+        label { display: block; font-size: 13px; margin-bottom: 4px; font-weight: bold; }
+        input[type="text"], input[type="password"], select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 2px solid #18181b;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        input[readonly], input:disabled { background-color: #e4e4e7; font-weight: bold; }
+        #panelCombate {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #eff6ff;
+            border: 3px dashed #18181b;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 14px;
+        }
+        #cargaBall {
+            font-size: 18px;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 6px;
+            background: #ffffff;
+            border: 2px solid #18181b;
+        }
+        .req {
+            padding: 4px 10px;
+            border-radius: 6px;
+            background-color: #e4e4e7;
+            border: 2px solid #18181b;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 5px;
+            display: inline-block;
+        }
+        .bien { background-color: #86efac; color: #14532d; }
+        .mal { background-color: #fca5a5; color: #7f1d1d; }
+        .zonas-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .zonas-grid label { font-weight: normal; cursor: pointer; }
+        .botones { display: flex; gap: 12px; margin-top: 15px; }
+        input[type="button"] {
+            padding: 10px 18px;
+            border: 3px solid #18181b;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            box-shadow: 3px 3px 0px #18181b;
+        }
+        #btnEmitir { background-color: #facc15; color: #18181b; }
+        #btnEmitir:hover { background-color: #eab308; }
+        #btnReset { background-color: #e4e4e7; color: #18181b; margin-left: auto; }
+        input[type="button"]:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+        #resumenFinal {
+            background-color: #fffbeb;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #18181b;
+            margin-top: 15px;
+        }
+        .verde { color: #15803d; font-weight: bold; font-size: 17px; }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <div class="cabecera">
+            <h1>🎫 CONFIGURACIÓN DEL PASE DE ENTRENADOR</h1>
+            <div class="info-barra">
+                <div>Tiempo captura: <strong id="reloj">20</strong> seg.</div>
+            </div>
+        </div>
+
+        <fieldset>
+            <legend>1. Desafío Rápido de Captura (Teclado fuera de campos)</legend>
+            <div id="panelCombate">
+                <span>Pulsa la tecla <strong>P</strong> fuera de los campos de texto para cargar tu Pokéball:</span>
+                <span><span id="cargaBall">0</span> / 5</span>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>2. Datos de la Pokédex</legend>
+            <div class="fila">
+                <div class="col" style="flex: 2;">
+                    <label for="nomEntrenador">Nombre de Entrenador:</label>
+                    <input type="text" id="nomEntrenador" placeholder="Ej: Ash Ketchum">
+                </div>
+                <div class="col" style="flex: 1;">
+                    <label for="fecha">Fecha Visita:</label>
+                    <input type="text" id="fecha" readonly>
+                </div>
+                <div class="col" style="flex: 0.6;">
+                    <label for="edad">Edad:</label>
+                    <input type="text" id="edad" readonly>
+                </div>
+            </div>
+
+            <div class="fila">
+                <div class="col">
+                    <label for="idPokedex">ID Pokédex (PK-9999-X):</label>
+                    <input type="text" id="idPokedex" placeholder="PK-0025-K">
+                </div>
+                <div class="col">
+                    <label for="permisoLiga">Permiso Liga (si < 14 años):</label>
+                    <input type="text" id="permisoLiga" placeholder="LIGA-999">
+                </div>
+                <div class="col">
+                    <label for="telPoke">Teléfono PokéGear:</label>
+                    <input type="text" id="telPoke" placeholder="612 34 56 78">
+                </div>
+            </div>
+
+            <div class="fila">
+                <div class="col">
+                    <label for="claveTaquilla">Clave de Taquilla:</label>
+                    <input type="password" id="claveTaquilla">
+                    <div style="margin-top: 8px;">
+                        <span id="c1" class="req mal">Mínimo 6 caracteres</span>
+                        <span id="c2" class="req mal">1 Mayúscula</span>
+                        <span id="c3" class="req mal">1 Número</span>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>3. Modalidad de Pase y Zonas</legend>
+            <div class="fila" style="align-items: center;">
+                <div class="col">
+                    <label>Tipo de Pase:</label>
+                    <input type="radio" name="tipoPase" value="normal"> Visitante Normal (25€)
+                    <input type="radio" name="tipoPase" value="vip" style="margin-left: 15px;"> Criador VIP (45€)
+                </div>
+                <div class="col">
+                    <label for="codVip">Código VIP ($XX9$):</label>
+                    <input type="text" id="codVip" placeholder="$PK1CH2$" disabled>
+                </div>
+            </div>
+
+            <label style="margin-top: 10px;">Zonas y Atracciones Extra (selecciona al menos una):</label>
+            <div class="zonas-grid">
+                <label><input type="checkbox" class="zona" value="15" data-nombre="Zona Safari"> Zona Safari (15€)</label>
+                <label><input type="checkbox" class="zona" value="10" data-nombre="Torre Lavanda"> Torre Lavanda (10€)</label>
+                <label><input type="checkbox" class="zona" value="20" data-nombre="Estadio Liga Meseta Añil"> Estadio Liga Meseta Añil (20€)</label>
+                <label><input type="checkbox" class="zona" value="12" data-nombre="Islas Espuma"> Islas Espuma (12€)</label>
+            </div>
+
+            <div style="margin-top: 15px; font-size: 14px;">
+                <label style="font-weight: normal; cursor: pointer;">
+                    <input type="checkbox" id="chkCarnet"> Tengo Carnet del Club de Fans Pokémon (-15% descuento)
+                </label>
+            </div>
+
+            <div class="botones">
+                <input type="button" id="btnEmitir" value="⚡ EMITIR PASE Y CALCULAR">
+                <input type="button" id="btnReset" value="REINICIAR DATOS">
+            </div>
+
+            <div id="resumenFinal"><strong>Esperando configuración del pase...</strong></div>
+        </fieldset>
+    </div>
+
+    <script>
+        // TU CÓDIGO AQUÍ (Lectura de cookies, cuenta atrás 20s + tecla P, semáforo clave, radio VIP, validaciones y cálculo DOM)
+    </script>
+</body>
+</html>

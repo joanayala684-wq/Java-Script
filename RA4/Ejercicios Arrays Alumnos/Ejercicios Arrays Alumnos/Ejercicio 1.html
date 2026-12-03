@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<html>
+	<head>
+	    <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<link href='http://fonts.googleapis.com/css?family=Kite+One|Cherry+Swash' rel='stylesheet' type='text/css'>
+		<style type='text/css'>
+		
+		body{
+			font-family: 'Kite One', sans-serif;
+		}
+		
+		#div1 {
+			width:250px;
+			margin:auto;
+		}
+		
+		h1{
+			text-align:center;
+			font-size:20pt;
+		}
+		
+		table{
+			background-color: #EFF2FB;
+			text-align:center;
+			border: 1px solid #D0A9F5;
+			font-family: 'Cherry Swash', cursive;
+		}
+		
+		td{
+			border: 1px solid #D0A9F5;
+			width:25px;
+		}
+
+		</style>
+
+
+<script type="text/javascript">
+array = new Array();
+let min = 1;
+let max = 10;
+function mostrar(){
+   codigo="<table><tr>";
+   for (i=0;i<array.length;i++){
+		codigo+="<td>"+array[i]+"</td>";
+		}
+   codigo+="</tr></table>"
+   document.getElementById("div1").innerHTML=codigo;
+}
+function addFrom(){
+let aleatorio = Math.floor(Math.random() * (max - min + 1)) + min;
+array.unshift(aleatorio);
+mostrar()
+}
+function addBack(){
+let aleatorio = Math.floor(Math.random() * (max - min + 1)) + min;
+array.push(aleatorio);
+mostrar();
+}
+
+</script>
+</head>
+<body>
+
+<h3>PROBANDO ARRAYS UNIDIMENSIONALES</h3>
+<br>
+<input type="button" value="Añadir por delante" onclick="addFrom()">
+<input type="button" value="Añadir por detrás" onclick="addBack()">
+<input type="button" value="Buscar un elemento" onclick="search()">
+<input type="button" value="Borrar primer elemento" onclick="deleteFirts()">
+<input type="button" value="Borrar último elemento" onclick="deteleLast()">
+<input type="button" value="Ordenar creciente" onclick="sortAscendent()">
+<input type="button" value="Ordenar decreciente" onclick="sortDescendent()">
+<br><br><br>
+<div id="div1">
+
+</div>
+</body>
+</html>

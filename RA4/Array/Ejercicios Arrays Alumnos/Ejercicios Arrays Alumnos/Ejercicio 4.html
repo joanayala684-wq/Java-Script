@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style type="text/css">
+table{
+	background-color: #F7F793;
+	border: 1px solid #75756A;
+	width:300px;
+	text-align: center;
+	margin: auto;
+	box-shadow: 5px 5px 12px #F5F5DC;
+	font-size: 20px;
+	font-family: 'Indie Flower', cursive;
+}
+td{
+	border: 1px solid red;
+	width: 21px;
+}
+
+ </style>
+
+<body>
+ 
+<div>
+ <input type="button" value=1 onclick="buscar(this.value)"> 
+	 <input type="button" value=2 onclick="buscar(this.value)"> 
+	 <input type="button" value=3 onclick="buscar(this.value)"><br> 
+ <input type="button" value=4 onclick="buscar(this.value)"> 
+	 <input type="button" value=5 onclick="buscar(this.value)"> 
+	 <input type="button" value=6 onclick="buscar(this.value)"> <br> 
+ <input type="button" value=7 onclick="buscar(this.value)"> 
+	 <input type="button" value=8 onclick="buscar(this.value)"> 
+	 <input type="button" value=9 onclick="buscar(this.value)"> <br> 
+ <input type="button" value=0 onclick="buscar(this.value)">  
+</div>
+<div id="div1">
+</div>
+<div id="div2">
+</div>
+</body>
+<script type="text/JavaScript">
+	let matriz = [];
+	let destapados = [];
+	let filas = 4;
+	let columnas = 4;
+	let min = 0;
+	let max = 9;
+	let fallos = 0;
+	let aciertos = 0;
+	window.onload = cargar;
+	function cargar(){
+		let aleatorio = Math.floor(Math.random() * (max - min + 1)) + min;
+		matriz = [];
+		destapados = [];
+		fallos = 0;
+		aciertos = 0;
+		for (let i = 0; i < filas; i++) {
+			matriz[i] = [];
+			destapados[i] = [];
+			for (let j = 0; j < columnas; j++) {
+				let aleatorio = Math.floor(Math.random() * (max - min + 1)) + min;
+				matriz[i][j] = aleatorio;
+				destapados[i][j] = false;
+			}
+		}
+		document.getElementById("div2").innerHTML = "Fallos: 0 / 5";
+		mostrar();
+
+	}
+	
+    
+	function buscar(e){
+		let numero=Number(e);
+		let encontrado=false;
+		for (let i=0 ; i<filas; i++){
+			for (let j=0; j< columnas; j++){
+				if(matriz[i][j] === numero && !destapados[i][j]){
+					destapados[i][j]=true;
+					encontrado=true;
+					aciertos++;
+					break;
+				}
+			}
+			if (encontrado){
+				break;
+			}
+		}
+		if (!encontrado){
+			mostrar();
+			if(aciertos === filas * columnas){
+				document.getElementById("div2").innerHTML = "¡HAS GANADO! Has destapado todos los números.";
+				desactivarBotones();
+			}
+		}
+			else{
+				fallos++;
+				document.getElementById("div2").innerHTML = "Fallos: " + fallos + " / 5";
+				if (fallos >= 5) {
+					document.getElementById("div2").innerHTML = "¡SE ACABÓ EL JUEGO! Has cometido 5 fallos.";
+					destaparTodo();
+					mostrar();
+					desactivarBotones();
+				}
+	
+			}
+		
+
+	} 
+
+	function mostrar() {
+    let codigo = "<table>";
+    for (let i = 0; i < matriz.length; i++) {
+        codigo += "<tr>";
+        for (let j = 0; j < matriz[i].length; j++) {
+            if (destapados[i][j]) {
+					codigo += "<td class='destapado'>" + matriz[i][j] + "</td>";
+				} else {
+					codigo += "<td>?</td>";
+				}
+        }
+        codigo += "</tr>";
+    }
+    codigo += "</table>";
+    document.getElementById("div1").innerHTML = codigo;
+}
+function destaparTodo() {
+		for (let i = 0; i < filas; i++) {
+			for (let j = 0; j < columnas; j++) {
+				destapados[i][j] = true;
+			}
+		}
+	}
+
+	function desactivarBotones() {
+		let botones = document.querySelectorAll("input[type='button']");
+		for (let i = 0; i < botones.length; i++) {
+			botones[i].disabled = true;
+		}
+	}
+</script>
+</html>

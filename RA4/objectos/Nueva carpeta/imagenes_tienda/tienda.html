@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Tienda Online - Arrays de Objetos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success-bg: #dcfce7;
+            --success-text: #166534;
+            --danger-bg: #fee2e2;
+            --danger-text: #991b1b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            padding: 30px 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Panel de controles */
+        .controls-panel {
+            background: var(--card-bg);
+            padding: 22px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            margin-bottom: 28px;
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        button {
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        button span.letra {
+            background: rgba(79, 70, 229, 0.12);
+            color: var(--primary);
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+
+        button:hover span.letra {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        /* Buscador por ID (apartado f) */
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-bar input {
+            padding: 9px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            width: 220px;
+            outline: none;
+        }
+
+        .search-bar input:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Zona de resultados */
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .alert-box {
+            background: var(--card-bg);
+            border-left: 4px solid var(--primary);
+            padding: 18px 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            font-size: 1.05rem;
+        }
+
+        .alert-box strong {
+            color: var(--primary);
+        }
+
+        /* Grid de tarjetas de producto */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-img-wrapper {
+            background: #f1f5f9;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            position: relative;
+        }
+
+        .product-img-wrapper img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .badge-cat {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3px 9px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .product-body {
+            padding: 16px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .product-id {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stock-badge {
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .in-stock {
+            background: var(--success-bg);
+            color: var(--success-text);
+        }
+
+        .out-stock {
+            background: var(--danger-bg);
+            color: var(--danger-text);
+        }
+
+        .pills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pill {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: 500;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🛒 Panel de Tienda Online</h1>
+        <p>Gestión de catálogo con métodos de Arrays y Objetos en JavaScript</p>
+    </header>
+
+    <section class="controls-panel">
+        <div class="buttons-grid">
+            <button onclick="apartadoA()"><span class="letra">A</span> Todos los productos</button>
+            <button onclick="apartadoB()"><span class="letra">B</span> Productos sin stock</button>
+            <button onclick="apartadoC()"><span class="letra">C</span> Valor total inventario</button>
+            <button onclick="apartadoD()"><span class="letra">D</span> Categoría «Informática»</button>
+            <button onclick="apartadoE()"><span class="letra">E</span> ¿Hay alguno sin stock?</button>
+            <button onclick="apartadoG()"><span class="letra">G</span> Precio 40€ - 100€ (orden)</button>
+            <button onclick="apartadoH()"><span class="letra">H</span> -10% en «Sonido»</button>
+            <button onclick="apartadoI()"><span class="letra">I</span> Nombres disponibles</button>
+        </div>
+
+        <div class="search-bar">
+            <input type="number" id="inputId" min="1" placeholder="Introduce ID (ej: 1 al 7)">
+            <button class="btn-primary" onclick="apartadoF()">🔍 F) Buscar por ID</button>
+        </div>
+    </section>
+
+    <h2 class="section-title" id="tituloResultado">Catálogo completo</h2>
+    <div id="resultado"></div>
+</div>
+
+<script>
+    let productos = [
+        { id: 1, nombre: "Portátil", categoria: "Informática", precio: 850, stock: 5, imagen: "portatil.png" },
+        { id: 2, nombre: "Ratón", categoria: "Informática", precio: 25, stock: 20, imagen: "raton.png" },
+        { id: 3, nombre: "Teclado", categoria: "Informática", precio: 45, stock: 0, imagen: "teclado.png" },
+        { id: 4, nombre: "Monitor", categoria: "Informática", precio: 190, stock: 8, imagen: "monitor.png" },
+        { id: 5, nombre: "Auriculares", categoria: "Sonido", precio: 65, stock: 12, imagen: "auriculares.png" },
+        { id: 6, nombre: "Altavoz", categoria: "Sonido", precio: 90, stock: 3, imagen: "altavoz.png" },
+        { id: 7, nombre: "Webcam", categoria: "Informática", precio: 55, stock: 0, imagen: "webcam.png" }
+    ];
+
+    // Función auxiliar para dibujar tarjetas de productos
+    // (Usa la imagen real si existe en tu carpeta, o un icono SVG bonito si no encuentra el archivo)
+    function renderizarProductos(lista, titulo) {
+        document.getElementById("tituloResultado").textContent = titulo;
+        const contenedor = document.getElementById("resultado");
+
+        if (lista.length === 0) {
+            contenedor.innerHTML = `<div class="alert-box">No se encontraron productos para mostrar.</div>`;
+            return;
+        }
+
+        let html = `<div class="products-grid">`;
+        lista.forEach(p => {
+            const claseStock = p.stock > 0 ? "in-stock" : "out-stock";
+            const textoStock = p.stock > 0 ? `${p.stock} uds. disponibles` : "Agotado (0 uds.)";
+            const fallbackSvg = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><rect x='2' y='3' width='20' height='14' rx='2' ry='2'></rect><line x1='8' y1='21' x2='16' y2='21'></line><line x1='12' y1='17' x2='12' y2='21'></line></svg>`;
+
+            html += `
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="badge-cat">${p.categoria}</span>
+                        <img src="${p.imagen}" alt="${p.nombre}" onerror="this.onerror=null; this.src='${fallbackSvg}';">
+                    </div>
+                    <div class="product-body">
+                        <div>
+                            <div class="product-title">${p.nombre}</div>
+                            <div class="product-id">ID: #${p.id} · Archivo: ${p.imagen}</div>
+                        </div>
+                        <div class="product-footer">
+                            <span class="price">${p.precio.toFixed(2)} €</span>
+                            <span class="stock-badge ${claseStock}">${textoStock}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        html += `</div>`;
+        contenedor.innerHTML = html;
+    }
+
+    // a) Mostrar nombre, imagen, precio y unidades disponibles de todos los productos
+    function apartadoA() {
+        renderizarProductos(productos, "a) Todos los productos del catálogo");
+    }
+
+    // b) Mostrar los productos que no tienen existencias (filter)
+    function apartadoB() {
+        let sinStock = productos.filter(p => p.stock === 0);
+        renderizarProductos(sinStock, "b) Productos sin existencias (Stock = 0)");
+    }
+
+    // c) Calcular el valor total del inventario (reduce)
+    function apartadoC() {
+        let total = productos.reduce((acumulador, p) => acumulador + (p.precio * p.stock), 0);
+        document.getElementById("tituloResultado").textContent = "c) Valor total del inventario";
+        document.getElementById("resultado").innerHTML = `
+            <div class="alert-box">
+                El valor total de todas las unidades almacenadas en inventario es de <strong>${total.toLocaleString("es-ES", { minimumFractionDigits: 2 })} €</strong>.
+            </div>
+        `;
+    }
+
+    // d) Nuevo array con los productos de la categoría «Informática» (filter)
+    function apartadoD() {
+        let informatica = productos.filter(p => p.categoria === "Informática");
+        renderizarProductos(informatica, "d) Productos de la categoría «Informática»");
+    }
+
+    // e) Comprobar si existe algún producto sin stock (some)
+    function apartadoE() {
+        let haySinStock = productos.some(p => p.stock === 0);
+        document.getElementById("tituloResultado").textContent = "e) Comprobación de rotura de stock";
+        document.getElementById("resultado").innerHTML = `
+            <div class="alert-box">
+                ¿Existe algún producto sin stock actualmente?: 
+                <strong>${haySinStock ? "SÍ, hay productos agotados" : "NO, todos tienen existencias"}</strong>.
+            </div>
+        `;
+    }
+
+    // f) Buscar un producto por su identificador (find)
+    function apartadoF() {
+        let idBuscado = Number(document.getElementById("inputId").value);
+        if (!idBuscado) {
+            alert("Por favor, introduce un ID válido.");
+            return;
+        }
+        let encontrado = productos.find(p => p.id === idBuscado);
+        if (encontrado) {
+            renderizarProductos([encontrado], `f) Resultado de búsqueda para ID #${idBuscado}`);
+        } else {
+            document.getElementById("tituloResultado").textContent = `f) Búsqueda ID #${idBuscado}`;
+            document.getElementById("resultado").innerHTML = `
+                <div class="alert-box">No existe ningún producto con el identificador <strong>#${idBuscado}</strong>.</div>
+            `;
+        }
+    }
+
+    // g) Nuevo array con productos entre 40€ y 100€, ordenados de menor a mayor precio (filter + sort)
+    function apartadoG() {
+        let filtradosOrdenados = productos
+            .filter(p => p.precio >= 40 && p.precio <= 100)
+            .sort((a, b) => a.precio - b.precio);
+
+        renderizarProductos(filtradosOrdenados, "g) Productos entre 40 € y 100 € (ordenados de menor a mayor)");
+    }
+
+    // h) Aplicar un descuento del 10 % a todos los productos de la categoría «Sonido» (map)
+    function apartadoH() {
+        productos = productos.map(p => {
+            if (p.categoria === "Sonido") {
+                return { ...p, precio: Number((p.precio * 0.90).toFixed(2)) };
+            }
+            return p;
+        });
+        renderizarProductos(productos, "h) Catálogo actualizado (-10% aplicado a «Sonido»)");
+    }
+
+    // i) Nuevo array únicamente con los nombres de los productos disponibles (filter + map)
+    function apartadoI() {
+        let nombresDisponibles = productos
+            .filter(p => p.stock > 0)
+            .map(p => p.nombre);
+
+        document.getElementById("tituloResultado").textContent = "i) Nombres de productos disponibles (Stock > 0)";
+        let pillsHTML = `<div class="pills-list">`;
+        nombresDisponibles.forEach(nombre => {
+            pillsHTML += `<span class="pill">✅ ${nombre}</span>`;
+        });
+        pillsHTML += `</div>`;
+        document.getElementById("resultado").innerHTML = pillsHTML;
+    }
+
+    // Cargar el catálogo inicial al abrir la página
+    window.onload = apartadoA;
+</script>
+
+</body>
+</html>

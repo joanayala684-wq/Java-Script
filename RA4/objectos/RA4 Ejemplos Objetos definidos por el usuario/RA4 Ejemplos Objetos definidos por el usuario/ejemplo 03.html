@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title> PROBANDO JAVASCRIPT </title>
+</head>
+<body>
+PROBANDO JAVASCRIPT
+<br><br><br>
+<div id="demo">
+</div>
+<script type="text/JavaScript">
+function imprimirDatos(){
+  alert ('Marca: '+this.marca+' Modelo: '+this.modelo);
+}
+
+function Coche (marca_in, modelo_in, anyo_in, revisiones_in){
+	this.marca =marca_in;
+	this.modelo=modelo_in;
+	this.anyo=anyo_in;
+	this.revisiones=revisiones_in;
+	this.revisar=function(){this.revisiones++;}
+	this.imprimir=imprimirDatos;
+	}
+let mi_coche = new Coche('Ferrari','Scaglietti','2010',3);
+mi_coche.revisar();  // ahora revisiones será 4
+document.getElementById("demo").innerHTML = 'Mi coche es un '+mi_coche.marca+', modelo '+mi_coche.modelo+' Ya ha pasado '+mi_coche.revisiones+' revisiones';
+mi_coche.imprimir();	
+
+let tu_coche = new Coche('Seat', 'Ibiza');
+alert (tu_coche.marca);
+tu_coche.anyo = 2020;
+tu_coche.color = 'azul';
+
+alert (tu_coche.color);
+
+</script>
+</body>
+</html>

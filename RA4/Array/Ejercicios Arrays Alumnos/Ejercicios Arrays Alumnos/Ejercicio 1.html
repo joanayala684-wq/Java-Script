@@ -58,6 +58,50 @@ let aleatorio = Math.floor(Math.random() * (max - min + 1)) + min;
 array.push(aleatorio);
 mostrar();
 }
+function search(){
+	let numero = Number(prompt("Introduce un número a buscar:"));
+	let celdas = document.querySelectorAll("#div1 td");
+	let posiciones=[];
+	for (let i=0 ; i < array.length; i++){
+		celdas[i].style.backgroundColor="#EFF2FB";
+
+		if(array[i] === numero){
+			celdas[i].style.backgroundColor="green";
+			posiciones.push(i);
+		}
+		
+	}
+	if (posiciones.length > 0 ){
+		alert("El número " + numero + " se encuentra en las posiciones: " + posiciones.join(", "));
+	}
+	else{
+		alert("El número " + numero + " no está en el array.");
+	}
+	
+}
+function deleteFirts() {
+    array.shift();
+    mostrar(); // Corregido: tu función se llama mostrar(), no muestra()
+}
+
+function deteleLast() { // Escrito así para coincidir con el onclick de tu botón HTML
+    array.pop();
+    mostrar();
+}
+
+function sortAscendent() {
+    array.sort(function(a, b) {
+        return a - b;
+    });
+    mostrar();
+}
+
+function sortDescendent() {
+    array.sort(function(a, b) {
+        return b - a;
+    });
+    mostrar();
+}
 
 </script>
 </head>

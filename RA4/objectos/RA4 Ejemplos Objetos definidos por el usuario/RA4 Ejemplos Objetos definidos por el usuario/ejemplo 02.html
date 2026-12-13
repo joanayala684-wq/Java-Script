@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title> PROBANDO JAVASCRIPT </title>
+</head>
+<body>
+PROBANDO JAVASCRIPT
+<br><br><br>
+<div id="demo">
+</div>
+<script type="text/JavaScript">
+let mi_coche= {
+    marca: 'Ferrari' ,
+    modelo: 'Scaglietti',
+    anyo: 2020,
+    revisiones: 3,
+    revisar: function(){this.revisiones++;}
+}
+mi_coche.revisar();  // ahora revisiones será 4
+document.getElementById("demo").innerHTML = 'Mi coche es un '+mi_coche.marca+', modelo '+mi_coche.modelo+' Ya ha pasado '+mi_coche.revisiones+' revisiones';	
+</script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Doki Doki Literature Club! - Gestión de Miembros</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Allura&family=Quicksand:wght@500;600;700&family=VT323&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Quicksand', sans-serif;
+    /* Fondo clásico de lunares rosa pastel del menú de DDLC */
+    background-color: #ffe6f2;
+    background-image: 
+        radial-gradient(#ffb3d9 22%, transparent 23%),
+        radial-gradient(#ffb3d9 22%, transparent 23%);
+    background-position: 0 0, 25px 25px;
+    background-size: 50px 50px;
+    min-height:100vh;
+    padding:40px 20px;
+    color:#5c2b46;
+}
+
+.container{
+    max-width:950px;
+    margin:auto;
+}
+
+/* Cabecera estilo emblema del Club de Literatura */
+.header-box{
+    background: #ffffff;
+    border: 4px solid #ff80bf;
+    outline: 4px solid #ffffff;
+    border-radius: 30px;
+    padding: 25px;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 8px 0 #ff99cc, 0 12px 25px rgba(255, 102, 179, 0.25);
+    position: relative;
+}
+
+h1{
+    font-family: 'Allura', cursive;
+    font-size: 3.4rem;
+    color: #e60073;
+    text-shadow: 2px 2px 0px #ffcce6;
+    line-height: 1.1;
+}
+
+.subtitle{
+    color: #993366;
+    font-size: 1.05rem;
+    margin-top: 6px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Tarjetas estilo cuaderno de poemas */
+.card{
+    background: rgba(255, 255, 255, 0.96);
+    border: 3px solid #ff99cc;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 6px 0 #ffb3d9;
+}
+
+.titulo-seccion{
+    background: linear-gradient(180deg, #ff99cc 0%, #ff66b3 100%);
+    color: #ffffff;
+    display: inline-block;
+    padding: 6px 20px;
+    border-radius: 25px;
+    margin-bottom: 18px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: 2px solid #ffffff;
+    box-shadow: 0 3px 0 #cc0066;
+    text-shadow: 1px 1px 1px #b30059;
+}
+
+/* Bloque de código estilo archivo .chr de Monika */
+#datos{
+    font-family: 'VT323', Consolas, monospace;
+    background: #2d1422;
+    color: #ffe6f2;
+    line-height: 1.5;
+    overflow: auto;
+    font-size: 1.35rem;
+    border: 3px solid #ff66b3;
+}
+
+#datos .titulo-seccion{
+    background: #52d19c; /* Verde esmeralda ojos de Monika */
+    color: #143627;
+    font-family: 'Quicksand', sans-serif;
+    text-shadow: none;
+    box-shadow: 0 3px 0 #267352;
+}
+
+.code-comment{
+    color: #ff99cc;
+}
+
+.code-key{
+    color: #80ffaa;
+}
+
+.code-str{
+    color: #fff099;
+}
+
+/* Botones de operaciones estilo opciones de selección de palabras */
+#opciones{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 12px;
+}
+
+#opciones .titulo-seccion{
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+#opciones p{
+    background: #fff0f7;
+    color: #662244;
+    border: 2px solid #ff99cc;
+    border-radius: 14px;
+    padding: 12px 18px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-weight: 700;
+    font-size: 0.98rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 3px 0 #ffcce6;
+}
+
+#opciones p:hover{
+    background: #ff80bf;
+    color: #ffffff;
+    border-color: #e60073;
+    transform: translateX(6px);
+    box-shadow: 0 4px 0 #cc0066;
+}
+
+/* Efecto glitch sutil en el último botón como guiño al juego */
+#opciones p:last-child:hover{
+    animation: glitch 0.25s infinite;
+    background: #1a000d;
+    border-color: #ff0055;
+    color: #ff99cc;
+}
+
+@keyframes glitch {
+    0% { transform: translate(2px, 0px); }
+    25% { transform: translate(-2px, 1px); }
+    50% { transform: translate(1px, -1px); }
+    75% { transform: translate(-1px, 0px); }
+    100% { transform: translate(0px, 0px); }
+}
+
+/* Caja de resultado estilo cuadro de diálogo de novela visual */
+#resultado{
+    min-height: 150px;
+    background: linear-gradient(180deg, rgba(255,240,247,0.95) 0%, rgba(255,214,235,0.95) 100%);
+    border: 3px solid #ff80bf;
+    border-radius: 16px;
+    padding: 20px 24px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.8;
+    color: #4d1933;
+    position: relative;
+}
+
+/* Triangulito clásico de "siguiente diálogo" en la esquina inferior derecha */
+#resultado::after{
+    content: "▼";
+    position: absolute;
+    bottom: 10px;
+    right: 16px;
+    color: #ff3399;
+    font-size: 1.1rem;
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+}
+
+@media (max-width:768px){
+    body{
+        padding: 15px;
+    }
+    h1{
+        font-size: 2.5rem;
+    }
+    #opciones{
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header-box">
+        <h1>Doki Doki Literature Club!</h1>
+        <div class="subtitle">✒️ ¡Bienvenido al club! Es un placer volver a verte... ♡</div>
+    </div>
+
+    <div id="datos" class="card">
+        <div class="titulo-seccion">📂 characters/*.chr (Array de datos)</div><br>
+        <span class="code-comment">// Miembros actuales del Club de Literatura</span><br>
+        let alumnos = [<br>
+          { <span class="code-key">nombre</span>: <span class="code-str">"Monika"</span>, <span class="code-key">nivel</span>: 10, <span class="code-key">edad</span>: 18 },<br>
+          { <span class="code-key">nombre</span>: <span class="code-str">"Sayori"</span>, <span class="code-key">nivel</span>: 4.5, <span class="code-key">edad</span>: 18 },<br>
+          { <span class="code-key">nombre</span>: <span class="code-str">"Natsuki"</span>, <span class="code-key">nivel</span>: 7.5, <span class="code-key">edad</span>: 17 },<br>
+          { <span class="code-key">nombre</span>: <span class="code-str">"Yuri"</span>, <span class="code-key">nivel</span>: 9, <span class="code-key">edad</span>: 18 },<br>
+          { <span class="code-key">nombre</span>: <span class="code-str">"MC"</span>, <span class="code-key">nivel</span>: 4, <span class="code-key">edad</span>: 18 }<br>
+        ];
+    </div>
+
+    <div id="opciones" class="card">
+        <div class="titulo-seccion">🧁 Actividades del Club</div>
+
+        <p onclick="f1()">🎀 Mostrar todos los miembros</p>
+        <p onclick="f2()">✒️ Mostrar nombre y nivel de poesía</p>
+        <p onclick="f3()">🔢 Utilizar el índice del club</p>
+        <p onclick="f4()">💌 Array con los nombres de los miembros</p>
+        <p onclick="f5()">🧁 Subir +1 punto de nivel (Cupcake de Natsuki)</p>
+        <p onclick="f6()">📖 Nuevo array con nombre y aprobado/suspenso</p>
+        <p onclick="f7()">🌸 Obtener los miembros aprobados (nivel ≥ 5)</p>
+        <p onclick="f8()">🍵 Miembros con un nivel entre 6 y 9</p>
+        <p onclick="f9()">🔍 Buscar miembro que se llama...</p>
+        <p onclick="f10()">🌧️ Buscar el primer miembro con nivel suspenso</p>
+        <p onclick="f11()">📝 Calcular la suma de todos los niveles</p>
+        <p onclick="f12()">🧮 Mostrar el nivel medio del club</p>
+        <p onclick="f13()">💚 Contabilizar cuántos han aprobado (Just Monika)</p>
+    </div>
+
+    <div class="card">
+        <div class="titulo-seccion">💬 Cuadro de Diálogo (Resultado)</div>
+        <div id="resultado">
+            "¡Hola! ¿Has traído algún poema para compartir hoy?"
+        </div>
+    </div>
+
+</div>
+<script src="for.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>tabla</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f5;
+            text-align: center;
+            padding: 20px;
+        }
+        .contenedor {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            display: inline-block;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .controles {
+            margin-bottom: 15px;
+        }
+        input[type="number"] {
+            width: 50px;
+            padding: 5px;
+            font-size: 15px;
+            text-align: center;
+        }
+        input[type="button"] {
+            padding: 8px 14px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            margin: 2px;
+        }
+        #btn-generar {
+            background-color: #2563eb;
+        }
+        #btn-fila {
+            background-color: #16a34a;
+        }
+        #btn-columna {
+            background-color: #d97706;
+        }
+        table {
+            border-collapse: collapse;
+            margin: 20px auto;
+        }
+        td {
+            border: 2px solid #333;
+            width: 65px;
+            height: 65px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        td img {
+            width: 42px;
+            height: 42px;
+            display: block;
+            margin: 0 auto;
+        }
+        .info {
+            font-size: 17px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h2>Tablero Mixto</h2>
+        <div class="controles">
+            Filas: <input type="number" id="num-filas" value="4" min="1" max="10">
+            Columnas: <input type="number" id="num-columnas" value="4" min="1" max="10">
+            <input type="button" id="btn-generar" value="Generar Tablero" onclick="cargar()">
+            <input type="button" id="btn-fila" value="+ Añadir Fila" onclick="anadirFila()">
+            <input type="button" id="btn-columna" value="+ Añadir Columna" onclick="anadirColumna()">
+        </div>
+        <div id="zona-tabla"></div>
+        <div class="info">
+            Celdas seleccionadas: <strong id="clics-celdas">0</strong>
+        </div>
+    </div>
+    <script>
+        // datos:
+        let imagenes = [
+            "https://cdn-icons-png.flaticon.com/128/1828/1828884.png",
+            "https://cdn-icons-png.flaticon.com/128/833/833472.png",
+            "https://cdn-icons-png.flaticon.com/128/744/744922.png"
+        ];
+        let letras = ["A", "B", "C", "D"];
+        let listaColores = ["#ffadad", "#caffbf", "#9bf6ff", "#fdffb6"];
+        let datos = [];
+        let colores = [];
+        let fila = 4;
+        let colum = 4;
+        let contadorClics = 0;
+        // los randoms para colocar los datos en el array:
+        function rellenarCelda(i, j) {
+            let randColor = Math.floor(Math.random() * listaColores.length);
+            colores[i][j] = listaColores[randColor];
+            let tipoContenido = Math.floor(Math.random() * 3);
+            if (tipoContenido == 0) {
+                datos[i][j] = Math.floor(Math.random() * 9) + 1;
+            } else if (tipoContenido == 1) {
+                let randLetra = Math.floor(Math.random() * letras.length);
+                datos[i][j] = letras[randLetra];
+            } else {
+                let randImg = Math.floor(Math.random() * imagenes.length);
+                datos[i][j] = '<img src="' + imagenes[randImg] + '" alt="icono">';
+            }
+        }
+        function mostrar() {
+            let codigo = "<table>";
+            for (let i = 0; i < fila; i++) {
+                codigo += "<tr>";
+                for (let j = 0; j < colum; j++) {
+                    // si se le da click el texto cambia a blanco y el fondo negro:
+                    let colorTexto = "#000000";
+                    if (colores[i][j] == "#222222") {
+                        colorTexto = "#ffffff";
+                    }
+                    codigo += '<td style="background-color:' + colores[i][j] + '; color:' + colorTexto + ';" ' +
+                        'onclick="pulsar(' + i + ',' + j + ')">' +
+                        datos[i][j] +
+                        '</td>';
+                }
+                codigo += "</tr>";
+            }
+            codigo += "</table>";
+            document.getElementById("zona-tabla").innerHTML = codigo;
+            document.getElementById("clics-celdas").innerHTML = contadorClics;
+        }
+        // 5. GENERAR EL TABLERO COMPLETO DESDE CERO
+        function cargar() {
+            fila = Number(document.getElementById("num-filas").value);
+            colum = Number(document.getElementById("num-columnas").value);
+            contadorClics = 0;
+            datos = new Array(fila);
+            colores = new Array(fila);
+            for (let i = 0; i < fila; i++) {
+                datos[i] = new Array(colum);
+                colores[i] = new Array(colum);
+                for (let j = 0; j < colum; j++) {
+                    rellenarCelda(i, j);
+                }
+            }
+            mostrar();
+        }
+        // onclicks para cambiar color
+        function pulsar(i, j) {
+            // si no es negro se pone negro 
+            if (colores[i][j] != "#222222") {
+                colores[i][j] = "#222222";
+                contadorClics++;
+                mostrar();
+            }
+        }
+        function anadirFila() {
+            datos[fila] = new Array(colum);
+            colores[fila] = new Array(colum);
+            for (let j = 0; j < colum; j++) {
+                rellenarCelda(fila, j);
+            }
+            fila++;
+            mostrar();
+        }
+        function anadirColumna() {
+            for (let i = 0; i < fila; i++) {
+                rellenarCelda(i, colum);
+            }
+            colum++;
+            mostrar();
+        }
+        cargar();
+    </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calendario del Mes Actual</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 40px;
+            background-color: #f4f4f9;
+        }
+        table {
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        caption {
+            font-size: 22px;
+            font-weight: bold;
+            padding: 15px;
+            background-color: #2c3e50;
+            color: white;
+        }
+        th {
+            background-color: #34495e;
+            color: white;
+            width: 55px;
+            height: 40px;
+            border: 1px solid #2c3e50;
+        }
+        td {
+            width: 55px;
+            height: 55px;
+            text-align: center;
+            border: 1px solid #ddd;
+            font-size: 16px;
+        }
+        .vacio {
+            background-color: #f9f9f9;
+        }
+        .hoy {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="calendario"></div>
+
+    <script>
+        window.onload = pintarCalendario;
+
+        function pintarCalendario() {
+            // 1. Sacamos la fecha actual del sistema
+            let hoy = new Date();
+            let anio = hoy.getFullYear();
+            let mes = hoy.getMonth(); // Enero = 0, Diciembre = 11
+            let diaActual = hoy.getDate();
+
+            let nombresMeses = [
+                "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+                "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+            ];
+
+            // 2. Calculamos en qué día de la semana empieza el mes (día 1)
+            let primerDiaMes = new Date(anio, mes, 1);
+            let diaSemanaInicio = primerDiaMes.getDay(); // En JS: 0 = Domingo, 1 = Lunes... 6 = Sábado
+
+            // Como en España la semana empieza en Lunes (0), ajustamos el Domingo (0) a la posición 6
+            if (diaSemanaInicio == 0) {
+                diaSemanaInicio = 6;
+            } else {
+                diaSemanaInicio = diaSemanaInicio - 1;
+            }
+
+            // 3. Calculamos cuántos días tiene este mes (el día 0 del mes siguiente es el último del actual)
+            let ultimoDiaMes = new Date(anio, mes + 1, 0);
+            let totalDias = ultimoDiaMes.getDate();
+
+            // 4. Montamos la tabla HTML paso a paso
+            let codigo = "<table>";
+            codigo += "<caption>" + nombresMeses[mes] + " " + anio + "</caption>";
+            codigo += "<tr><th>L</th><th>M</th><th>X</th><th>J</th><th>V</th><th>S</th><th>D</th></tr>";
+            codigo += "<tr>";
+
+            let contadorColumnas = 0;
+
+            // Pintamos los huecos vacíos antes del día 1
+            for (let i = 0; i < diaSemanaInicio; i++) {
+                codigo += "<td class='vacio'></td>";
+                contadorColumnas++;
+            }
+
+            // Pintamos todos los días del mes del 1 al totalDias
+            for (let dia = 1; dia <= totalDias; dia++) {
+                // Si el día coincide con hoy, le ponemos la clase 'hoy' para resaltarlo en azul
+                if (dia == diaActual) {
+                    codigo += "<td class='hoy'>" + dia + "</td>";
+                } else {
+                    codigo += "<td>" + dia + "</td>";
+                }
+
+                contadorColumnas++;
+
+                // Cada 7 celdas cerramos la fila y abrimos una nueva semana
+                if (contadorColumnas == 7 && dia < totalDias) {
+                    codigo += "</tr><tr>";
+                    contadorColumnas = 0;
+                }
+            }
+
+            // Rellenamos con celdas vacías el final de la última semana si no llega a domingo
+            while (contadorColumnas > 0 && contadorColumnas < 7) {
+                codigo += "<td class='vacio'></td>";
+                contadorColumnas++;
+            }
+
+            codigo += "</tr></table>";
+
+            document.getElementById("calendario").innerHTML = codigo;
+        }
+    </script>
+
+</body>
+</html>

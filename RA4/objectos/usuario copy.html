@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Usuarios - POO (Ampliado Examen)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .grid-paneles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .panel {
+            background: #fff;
+            border: 1px solid #dcdde1;
+            border-radius: 6px;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            margin-bottom: 15px;
+        }
+
+        .panel h3 {
+            margin-top: 0;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+            color: #34495e;
+        }
+
+        .campo {
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 4px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+            background-color: #2980b9;
+            margin-top: 4px;
+            margin-right: 4px;
+        }
+
+        button:hover {
+            background-color: #1f6391;
+        }
+
+        .btn-baja {
+            background-color: #c0392b;
+        }
+
+        .btn-baja:hover {
+            background-color: #962d22;
+        }
+
+        .btn-conectar {
+            background-color: #27ae60;
+        }
+
+        .btn-conectar:hover {
+            background-color: #1e8449;
+        }
+
+        .btn-desconectar {
+            background-color: #e67e22;
+        }
+
+        .btn-desconectar:hover {
+            background-color: #ba6418;
+        }
+
+        .btn-extra {
+            background-color: #8e44ad;
+        }
+
+        .btn-extra:hover {
+            background-color: #703688;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #34495e;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Panel de Control de Usuarios</h1>
+
+    <div class="grid-paneles">
+        <div class="panel">
+            <h3>1. Alta de Nuevo Usuario</h3>
+            <div class="campo">
+                <label for="altaUsuario">Usuario:</label>
+                <input type="text" id="altaUsuario" placeholder="Mínimo 3 letras">
+            </div>
+            <div class="campo">
+                <label for="altaPassword">Contraseña (mín. 6 caracteres):</label>
+                <input type="password" id="altaPassword" placeholder="******">
+            </div>
+            <button type="button" onclick="alta_usuario()">Dar de Alta</button>
+            <button type="button" class="btn-extra" onclick="cargar_prueba()">Cargar Datos Prueba</button>
+        </div>
+
+        <div class="panel">
+            <h3>2. Baja de Usuario</h3>
+            <div class="campo">
+                <label for="bajaUsuario">Usuario a eliminar:</label>
+                <input type="text" id="bajaUsuario" placeholder="Nombre de usuario">
+            </div>
+            <button type="button" class="btn-baja" onclick="baja_usuario()">Dar de Baja</button>
+        </div>
+
+        <div class="panel">
+            <h3>3 y 4. Control de Conexión</h3>
+            <div class="campo">
+                <label for="accionUsuario">Nombre de usuario:</label>
+                <input type="text" id="accionUsuario" placeholder="Usuario para conectar/desconectar">
+            </div>
+            <button type="button" class="btn-conectar" onclick="conectar_usuario()">Conectar</button>
+            <button type="button" class="btn-desconectar" onclick="desconectar_usuario()">Desconectar</button>
+        </div>
+
+        <div class="panel">
+            <h3>5. Cambiar Contraseña</h3>
+            <div class="campo">
+                <label for="passUsuario">Usuario:</label>
+                <input type="text" id="passUsuario" placeholder="Nombre de usuario">
+            </div>
+            <div class="campo">
+                <label for="nuevaPassword">Nueva contraseña:</label>
+                <input type="password" id="nuevaPassword" placeholder="Mín. 6 caracteres alfanuméricos">
+            </div>
+            <button type="button" class="btn-extra" onclick="cambiar_password()">Modificar Contraseña</button>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>6. Filtros, Ordenación y Estadísticas (Típico de Examen)</h3>
+        <div class="grid-paneles" style="margin-bottom: 10px;">
+            <div>
+                <label for="filtroEstado">Filtrar por estado:</label>
+                <select id="filtroEstado" onchange="filtrar_estado()">
+                    <option value="todos">Todos los usuarios</option>
+                    <option value="conectado">Solo Conectados</option>
+                    <option value="desconectado">Solo Desconectados</option>
+                </select>
+            </div>
+            <div>
+                <label for="buscarTexto">Buscar por nombre:</label>
+                <input type="text" id="buscarTexto" onkeyup="buscar_usuario()" placeholder="Escribe para buscar...">
+            </div>
+        </div>
+        <button type="button" onclick="listado()">Mostrar Todos</button>
+        <button type="button" class="btn-extra" onclick="ordenar_tiempo()">Ordenar por Mayor Tiempo</button>
+        <button type="button" class="btn-conectar" onclick="ver_estadisticas()">Ver Estadísticas</button>
+        <button type="button" class="btn-baja" onclick="desconectar_todos()">Desconectar a Todos</button>
+    </div>
+
+    <div class="panel">
+        <h3>7. Listado de Usuarios</h3>
+        <div id="contenedorListado">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Usuario</th>
+                        <th>Contraseña</th>
+                        <th>Estado</th>
+                        <th>Última Conexión</th>
+                        <th>Tiempo Total (seg)</th>
+                        <th>Nº Accesos</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaUsuarios">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let usuarios = [];
+
+        function Usuario(usuario, password) {
+            this.usuario = usuario;
+            this.password = password;
+            this.estado = "desconectado";
+            this.fecha_ulti_cone = null;
+            this.tiempo_total = 0;
+            this.num_accesos = 0;
+
+            this.conectar = function () {
+                if (this.estado === "conectado") {
+                    return false;
+                }
+                this.estado = "conectado";
+                this.num_accesos++;
+                this.fecha_ulti_cone = new Date();
+                return true;
+            };
+
+            this.desconectar = function () {
+                if (this.estado === "desconectado") {
+                    return false;
+                }
+                this.estado = "desconectado";
+                let fecha_actual = new Date();
+                let tiempo_conexion = Math.round((fecha_actual - this.fecha_ulti_cone) / 1000);
+                this.tiempo_total += tiempo_conexion;
+                return true;
+            };
+        }
+
+        function buscarIndiceUsuario(nombre) {
+            for (let i = 0; i < usuarios.length; i++) {
+                if (usuarios[i].usuario === nombre) {
+                    return i;
+                }
+            }
+            return -1;
+        }
+
+        function alta_usuario() {
+            let usuario = document.getElementById("altaUsuario").value.trim();
+            let password = document.getElementById("altaPassword").value.trim();
+            let reUsu = /^[A-Za-z]{3,}$/;
+            let rePass = /^[A-Za-z0-9]{6,}$/;
+
+            if (usuario === "" || password === "") {
+                alert("Debes rellenar todos los campos.");
+                return;
+            }
+
+            if (!reUsu.test(usuario) || !rePass.test(password)) {
+                alert("Usuario inválido (mín. 3 letras) o contraseña menor de 6 caracteres.");
+                return;
+            }
+
+            if (buscarIndiceUsuario(usuario) !== -1) {
+                alert("Error: El usuario '" + usuario + "' ya existe.");
+                return;
+            }
+
+            let nuevoUsuario = new Usuario(usuario, password);
+            usuarios.push(nuevoUsuario);
+            alert("Usuario " + usuario + " dado de alta correctamente.");
+            document.getElementById("altaUsuario").value = "";
+            document.getElementById("altaPassword").value = "";
+            listado();
+        }
+
+        function baja_usuario() {
+            let usuario = document.getElementById("bajaUsuario").value.trim();
+            let indice = buscarIndiceUsuario(usuario);
+            if (indice === -1) {
+                alert("El usuario " + usuario + " no existe.");
+                return;
+            }
+            usuarios.splice(indice, 1);
+            alert("Usuario eliminado correctamente.");
+            document.getElementById("bajaUsuario").value = "";
+            listado();
+        }
+
+        function conectar_usuario() {
+            let usuario = document.getElementById("accionUsuario").value.trim();
+            let indice = buscarIndiceUsuario(usuario);
+
+            if (indice === -1) {
+                alert("Error: El usuario no existe.");
+                return;
+            }
+            if (usuarios[indice].conectar()) {
+                alert("Usuario '" + usuario + "' conectado.");
+            } else {
+                alert("Usuario " + usuario + " ya está conectado.");
+            }
+            listado();
+        }
+
+        function desconectar_usuario() {
+            let usuario = document.getElementById("accionUsuario").value.trim();
+            let indice = buscarIndiceUsuario(usuario);
+
+            if (indice === -1) {
+                alert("Error: El usuario no existe.");
+                return;
+            }
+            if (usuarios[indice].desconectar()) {
+                alert("Usuario '" + usuario + "' desconectado.");
+            } else {
+                alert("Usuario " + usuario + " ya está desconectado.");
+            }
+            listado();
+        }
+
+        // Función auxiliar para pintar cualquier lista (todos o filtrados)
+        function pintarTabla(lista) {
+            let tbody = document.getElementById("tablaUsuarios");
+            tbody.innerHTML = "";
+
+            for (let u of lista) {
+                let fechaTexto = "Sin conexiones";
+                if (u.fecha_ulti_cone != null) {
+                    fechaTexto = u.fecha_ulti_cone.toLocaleString();
+                }
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${u.usuario}</td>
+                        <td>${u.password}</td>
+                        <td>${u.estado}</td>
+                        <td>${fechaTexto}</td>
+                        <td>${u.tiempo_total} s</td>
+                        <td>${u.num_accesos}</td>
+                    </tr>
+                `;
+            }
+        }
+
+        function listado() {
+            document.getElementById("filtroEstado").value = "todos";
+            document.getElementById("buscarTexto").value = "";
+            pintarTabla(usuarios);
+        }
+
+        // --- NUEVAS FUNCIONES DE EXAMEN ---
+
+        // 1. Filtrar por estado (conectado / desconectado)
+        function filtrar_estado() {
+            let estadoSeleccionado = document.getElementById("filtroEstado").value;
+
+            if (estadoSeleccionado === "todos") {
+                pintarTabla(usuarios);
+                return;
+            }
+
+            let filtrados = [];
+            for (let u of usuarios) {
+                if (u.estado === estadoSeleccionado) {
+                    filtrados.push(u);
+                }
+            }
+            pintarTabla(filtrados);
+        }
+
+        // 2. Buscar usuarios cuyo nombre contenga el texto escrito
+        function buscar_usuario() {
+            let texto = document.getElementById("buscarTexto").value.trim().toLowerCase();
+            let encontrados = [];
+
+            for (let u of usuarios) {
+                if (u.usuario.toLowerCase().includes(texto)) {
+                    encontrados.push(u);
+                }
+            }
+            pintarTabla(encontrados);
+        }
+
+        // 3. Modificar la contraseña de un usuario existente
+        function cambiar_password() {
+            let usuario = document.getElementById("passUsuario").value.trim();
+            let nuevaPass = document.getElementById("nuevaPassword").value.trim();
+            let rePass = /^[A-Za-z0-9]{6,}$/;
+
+            let indice = buscarIndiceUsuario(usuario);
+            if (indice === -1) {
+                alert("Error: El usuario no existe.");
+                return;
+            }
+
+            if (!rePass.test(nuevaPass)) {
+                alert("La nueva contraseña debe tener al menos 6 caracteres alfanuméricos.");
+                return;
+            }
+
+            if (usuarios[indice].password === nuevaPass) {
+                alert("La nueva contraseña no puede ser igual a la anterior.");
+                return;
+            }
+
+            usuarios[indice].password = nuevaPass;
+            alert("Contraseña actualizada para " + usuario);
+            document.getElementById("passUsuario").value = "";
+            document.getElementById("nuevaPassword").value = "";
+            listado();
+        }
+
+        // 4. Ordenar de mayor a menor tiempo total de conexión
+        function ordenar_tiempo() {
+            usuarios.sort(function (a, b) {
+                return b.tiempo_total - a.tiempo_total;
+            });
+            listado();
+        }
+
+        // 5. Calcular estadísticas recorriendo el array
+        function ver_estadisticas() {
+            if (usuarios.length === 0) {
+                alert("No hay usuarios registrados.");
+                return;
+            }
+
+            let totalUsuarios = usuarios.length;
+            let conectados = 0;
+            let totalAccesos = 0;
+            let usuarioTop = usuarios[0];
+
+            for (let u of usuarios) {
+                if (u.estado === "conectado") {
+                    conectados++;
+                }
+                totalAccesos += u.num_accesos;
+
+                if (u.tiempo_total > usuarioTop.tiempo_total) {
+                    usuarioTop = u;
+                }
+            }
+
+            alert(
+                "ESTADÍSTICAS DEL SISTEMA:\n" +
+                "- Total usuarios: " + totalUsuarios + "\n" +
+                "- Conectados actualmente: " + conectados + "\n" +
+                "- Total de accesos acumulados: " + totalAccesos + "\n" +
+                "- Usuario con más tiempo: " + usuarioTop.usuario + " (" + usuarioTop.tiempo_total + " s)"
+            );
+        }
+
+        // 6. Desconectar a todos los usuarios conectados a la vez
+        function desconectar_todos() {
+            let contador = 0;
+            for (let u of usuarios) {
+                if (u.desconectar()) {
+                    contador++;
+                }
+            }
+            alert("Se han desconectado " + contador + " usuarios.");
+            listado();
+        }
+
+        // Extra para probar rápido sin meter datos a mano
+        function cargar_prueba() {
+            let u1 = new Usuario("Ana", "123456");
+            u1.tiempo_total = 120;
+            u1.num_accesos = 3;
+
+            let u2 = new Usuario("Luis", "abc123");
+            u2.conectar(); // Lo dejamos conectado
+
+            let u3 = new Usuario("Marta", "pass99");
+            u3.tiempo_total = 340;
+            u3.num_accesos = 5;
+
+            usuarios.push(u1, u2, u3);
+            listado();
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>RECUPERACIÓN EJERCICIO 2</title>
+	<style type='text/css'>
+		body {
+			font-family: 'Kite One', sans-serif;
+		}
+
+		#div1 {
+			width: 1000px;
+			margin: auto;
+		}
+
+		h1 {
+			text-align: center;
+			font-size: 20pt;
+		}
+
+		table {
+			text-align: center;
+			border: 1px solid #D0A9F5;
+			font-family: 'Cherry Swash', cursive;
+		}
+
+		td, th {
+			border: 1px solid #D0A9F5;
+			width: 100px;
+		}
+
+		#cabecera {
+			background-color: #58d68d;
+		}
+	</style>
+</head>
+
+<body>
+	<div>
+		<h3>TABLA CON POTENCIAS</h3>
+		<br>
+		<form name="formulario">
+			<input type="button" value="Genera Filas" onclick="cargarFila()">
+			<input type="button" value="Genera Columnas" onclick="cargarColum()">
+			<input type="button" value="Poner Color" onclick="cargarColor()">
+			<input type="button" value="Quitar Color" onclick="quitarColor()">
+			<br>
+			<br>
+		</form>
+	</div>
+	<div id="div1">
+	</div>
+	<script type="text/javascript">
+		let array = new Array();
+		// para la tabla inicial 2x2
+		let filasUno = 2;
+		let columUno = 2;
+		let filasColor = 1;
+
+		function mostrar() {
+			let n = 1;
+			let codigo = "<table>";
+			// 1. encabezado
+			codigo += "<tr id='cabecera'>";
+			for (let j = 0; j < columUno; j++) {
+				codigo += "<th>n^" + n + "</th>";
+				n++;
+			}
+			codigo += "</tr>";
+			// 2. datos
+			for (let i = 0; i < filasUno; i++) {
+				codigo += "<tr>";
+				for (let j = 0; j < columUno; j++) {
+					codigo += "<td>" + array[i][j] + "</td>";
+				}
+				codigo += "</tr>";
+			}
+			codigo += "</table>";
+			document.getElementById("div1").innerHTML = codigo;
+		}
+
+		function cargarDatos() {
+			filasColor = 1;
+			for (let i = 0; i < filasUno; i++) {
+				array[i] = new Array(columUno);
+				for (let j = 0; j < columUno; j++) {
+					array[i][j] = Math.pow(i + 1, j + 1);
+				}
+			}
+			mostrar();
+		}
+
+		function cargarFila() {
+			let num = Math.floor(Math.random() * 9) + 2; // del 2 al 10
+			filasUno = num;
+			cargarDatos();
+		}
+
+		function cargarColum() {
+			let num = Math.floor(Math.random() * 9) + 2; // del 2 al 10
+			columUno = num;
+			cargarDatos();
+		}
+
+		function cargarColor() {
+			let x = document.getElementsByTagName('tr');
+			if (filasColor < x.length) {
+				x[filasColor].style.backgroundColor = "orange";
+				filasColor++;
+			} else {
+				alert("Ya no hay mas filas para colorear.");
+				return;
+			}
+		}
+
+		function quitarColor() {
+			let x = document.getElementsByTagName('tr');
+			if (filasColor > 1) {
+				filasColor--;
+				x[filasColor].style.backgroundColor = "white";
+			} else {
+				alert("Ya no hay mas filas para quitar color.");
+				return;
+			}
+		}
+
+		cargarDatos();
+	</script>
+</body>
+
+</html>

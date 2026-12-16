@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3 - Salas de Cine</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 40px;
+        }
+        table {
+            background-color: #EFF2FB;
+            text-align: center;
+            border-collapse: collapse;
+            border: 2px solid #D0A9F5;
+            font-size: 18px;
+        }
+        th, td {
+            border: 1px solid #D0A9F5;
+            padding: 8px 14px;
+        }
+        th {
+            background-color: #E3CEF6;
+            font-weight: normal;
+        }
+        .sala {
+            font-style: italic;
+        }
+        #botonTotal {
+            margin-top: 15px;
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="div1"></div>
+    <button id="botonTotal" onclick="mostrarConTotal()">Calcular Total por Sala</button>
+
+    <script>
+        let matriz = [];
+        let salas = 0;
+        let dias = 5; // Lunes a Viernes
+
+        window.onload = cargar;
+
+        function cargar() {
+            salas = Number(prompt("¿Con cuántas salas de cine vamos a trabajar?"));
+
+            // Rellenamos la matriz con números aleatorios (por ejemplo, del 1 al 99)
+            for (let i = 0; i < salas; i++) {
+                matriz[i] = [];
+                for (let j = 0; j < dias; j++) {
+                    let aleatorio = Math.floor(Math.random() * 99) + 1;
+                    matriz[i][j] = aleatorio;
+                }
+            }
+
+            mostrar();
+        }
+
+        // Primera parte: mostrar la tabla sin el total
+        function mostrar() {
+            let codigo = "<table>";
+            codigo += "<tr><th></th><th>L</th><th>M</th><th>X</th><th>J</th><th>V</th></tr>";
+
+            for (let i = 0; i < matriz.length; i++) {
+                codigo += "<tr>";
+                codigo += "<td class='sala'>SALA " + (i + 1) + "</td>";
+                for (let j = 0; j < matriz[i].length; j++) {
+                    codigo += "<td>" + matriz[i][j] + "</td>";
+                }
+                codigo += "</tr>";
+            }
+
+            codigo += "</table>";
+            document.getElementById("div1").innerHTML = codigo;
+        }
+
+        // Segunda parte: completar sacando el total de entradas vendidas por sala
+        function mostrarConTotal() {
+            let codigo = "<table>";
+            codigo += "<tr><th></th><th>L</th><th>M</th><th>X</th><th>J</th><th>V</th><th>TOTAL</th></tr>";
+
+            for (let i = 0; i < matriz.length; i++) {
+                let sumaSala = 0;
+                codigo += "<tr>";
+                codigo += "<td class='sala'>SALA " + (i + 1) + "</td>";
+
+                for (let j = 0; j < matriz[i].length; j++) {
+                    codigo += "<td>" + matriz[i][j] + "</td>";
+                    sumaSala += matriz[i][j];
+                }
+
+                codigo += "<td>" + sumaSala + "</td>";
+                codigo += "</tr>";
+            }
+
+            codigo += "</table>";
+            document.getElementById("div1").innerHTML = codigo;
+        }
+    </script>
+
+</body>
+</html>
